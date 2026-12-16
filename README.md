@@ -1,6 +1,6 @@
 # AIQuantNav Guides — Open-Source AI & Quantitative Trading Directory (700+ Daily-Tracked Repos)
 
-> **Live searchable bilingual directory (EN / 中文)**: [https://aiquantnav.com/en/](https://aiquantnav.com/en/) · [中文版 https://aiquantnav.com/](https://aiquantnav.com/)
+> **Live searchable bilingual directory (EN / 中文)**: [https://aiquantnav.com/en](https://aiquantnav.com/en) · [中文版 https://aiquantnav.com/](https://aiquantnav.com/)
 >
 > **100% free, zero login required.** Tracks **700+ open-source quantitative trading, backtesting, market data API, portfolio optimization, and financial LLM agent repositories** daily from GitHub, Hugging Face, and `awesome-quant`—with automated star history, last-commit maintenance status, archived/stale flags, and license audits.
 
@@ -14,7 +14,7 @@ Most static `awesome-quant` markdown lists accumulate unmaintained or archived P
 
 | Directory / Resource | Scope | Maintenance & Star Tracking | Bilingual (EN + China A-Share / CN) | Access |
 | :--- | :--- | :--- | :--- | :--- |
-| **[AIQuantNav](https://aiquantnav.com/en/)** | **700+ open-source quant & AI trading repos + 60+ hands-on guides** | **Daily automated GitHub star history, last-commit age & archived detection** | **Yes (full EN + ZH, covers AKShare/Tushare/QMT/PTrade + global)** | **100% free, no signup** |
+| **[AIQuantNav](https://aiquantnav.com/en)** | **700+ open-source quant & AI trading repos + 60+ hands-on guides** | **Daily automated GitHub star history, last-commit age & archived detection** | **Yes (full EN + ZH, covers AKShare/Tushare/QMT/PTrade + global)** | **100% free, no signup** |
 | Awesome Quant (`wilsonfreitas/awesome-quant`) | Broad static curated list across languages | Manual PR updates | English only | Free on GitHub |
 | Papers With Backtest | Academic strategy papers + backtest datasets | Focused on paper reproductions | English only | Web platform |
 | OpenBB | Open-source financial data terminal & SDK | Active data platform (tool itself, not a cross-ecosystem directory) | English primary | Open-source + Hub |
@@ -57,8 +57,8 @@ Is Backtrader still maintained in 2026? Many quant learners start with Backtrade
 ## 3. Portfolio Optimization, Overfitting Checks & Financial LLM Agents
 
 - **Portfolio Optimization (`PyPortfolioOpt` vs `Riskfolio-Lib` vs `skfolio`)**: See [`docs/portfolio-optimization-and-llm-agents.md`](docs/portfolio-optimization-and-llm-agents.md) and [Open-Source Quant Tools by Job](https://aiquantnav.com/en/guides/quant-tools-list).
-- **Backtest Overfitting & Statistical Validation**: Tools like **Thuztra** & **thuztra-checks** (PSR, Deflated Sharpe Ratio, PBO/CSCV via Python/MCP) — browse live on [AIQuantNav](https://aiquantnav.com/en/tool/thuztra).
-- **Financial LLM Agents & Research Stacks**: **TradingAgents**, **TradingAgents-CN**, **FinGPT**, **FinRobot**, **RD-Agent**, **Qlib** — see [Open-Source AI Quant Projects Ranked by Category & 7-Day Star Velocity](https://aiquantnav.com/en/guides/ai-quant-projects) and [Docker Deployment Guide](https://aiquantnav.com/en/guides/agent-docker-deploy).
+- **Backtest Overfitting & Statistical Validation**: **[purgedcv](https://aiquantnav.com/tool/purgedcv)** (scikit-learn-compatible Purged K-Fold, Embargo, Walk-Forward, CPCV, Deflated & Probabilistic Sharpe Ratio) and specialized microstructure/GPU tools **[Spectre](https://aiquantnav.com/en/tool/spectre)** (PyTorch GPU factor engine), **[PyLOB](https://aiquantnav.com/en/tool/pylob)** (Level 2 limit order book simulator), and **[Orderflow](https://aiquantnav.com/en/tool/orderflow)** (real-time crypto Footprint Candle aggregator).
+- **Financial LLM Agents & Research Stacks**: **TradingAgents**, **TradingAgents-CN**, **Vibe-Trading**, **FinGPT**, **FinRobot**, **RD-Agent**, **Qlib** — see [TradingAgents vs TradingAgents-CN vs Vibe-Trading](https://aiquantnav.com/en/compare/tradingagents-vs-tradingagents-cn-vs-vibe-trading), [Open-Source AI Quant Projects Ranked by Category](https://aiquantnav.com/en/guides/ai-quant-projects), and [Docker Deployment Guide](https://aiquantnav.com/en/guides/agent-docker-deploy).
 - **China Broker Terminals (`QMT` vs `PTrade` vs `JoinQuant` / `RiceQuant`)**: [QMT vs PTrade Guide](https://aiquantnav.com/en/guides/qmt-vs-ptrade) · [6 Platforms Compared](https://aiquantnav.com/en/guides/quant-platforms-compare).
 
 ---
