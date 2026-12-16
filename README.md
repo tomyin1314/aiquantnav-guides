@@ -1,0 +1,80 @@
+# AIQuantNav Guides — Open-Source AI & Quantitative Trading Directory (700+ Daily-Tracked Repos)
+
+> **Live searchable bilingual directory (EN / 中文)**: [https://aiquantnav.com/en/](https://aiquantnav.com/en/) · [中文版 https://aiquantnav.com/](https://aiquantnav.com/)
+>
+> **100% free, zero login required.** Tracks **700+ open-source quantitative trading, backtesting, market data API, portfolio optimization, and financial LLM agent repositories** daily from GitHub, Hugging Face, and `awesome-quant`—with automated star history, last-commit maintenance status, archived/stale flags, and license audits.
+
+*Disclaimer: All tools, comparisons, and tutorials linked in this repository are strictly for software research and educational reference and do not constitute financial or investment advice.*
+
+---
+
+## Why AIQuantNav? (vs. Static Awesome Lists & Research Hubs)
+
+Most static `awesome-quant` markdown lists accumulate unmaintained or archived Python libraries over time. AIQuantNav complements static lists with automated daily repository telemetry and bilingual practical guides:
+
+| Directory / Resource | Scope | Maintenance & Star Tracking | Bilingual (EN + China A-Share / CN) | Access |
+| :--- | :--- | :--- | :--- | :--- |
+| **[AIQuantNav](https://aiquantnav.com/en/)** | **700+ open-source quant & AI trading repos + 60+ hands-on guides** | **Daily automated GitHub star history, last-commit age & archived detection** | **Yes (full EN + ZH, covers AKShare/Tushare/QMT/PTrade + global)** | **100% free, no signup** |
+| Awesome Quant (`wilsonfreitas/awesome-quant`) | Broad static curated list across languages | Manual PR updates | English only | Free on GitHub |
+| Papers With Backtest | Academic strategy papers + backtest datasets | Focused on paper reproductions | English only | Web platform |
+| OpenBB | Open-source financial data terminal & SDK | Active data platform (tool itself, not a cross-ecosystem directory) | English primary | Open-source + Hub |
+
+👉 Deep dive: [AIQuantNav vs Awesome Quant, Papers With Backtest & OpenBB (EN)](https://aiquantnav.com/en/guides/aiquantnav-vs-quant-directories) · [中文对比](https://aiquantnav.com/guides/aiquantnav-vs-quant-directories)
+
+---
+
+## 1. Python Backtesting & Trading Engines (2026 Maintenance Snapshot)
+
+Is Backtrader still maintained in 2026? Many quant learners start with Backtrader, unaware that upstream maintenance stalled years ago. Below is a quick decision map linking to our full benchmark guide:
+
+| Framework | Primary Strength | Core Stack | Best Fit | Deep Dive |
+| :--- | :--- | :--- | :--- | :--- |
+| **NautilusTrader** | Production-grade event-driven parity (same code for backtest & live) | Rust core + Python API | Serious systematic / crypto & multi-venue execution | [Backtesting Frameworks Compared](https://aiquantnav.com/en/guides/backtest-frameworks-compare) |
+| **VectorBT** | Ultra-fast vectorized parameter sweeps & research notebooks | NumPy / Numba / Python | Rapid factor & parameter grid screening | [Backtesting Frameworks Compared](https://aiquantnav.com/en/guides/backtest-frameworks-compare) |
+| **Microsoft Qlib** | End-to-end AI / ML factor modeling & quantitative investment pipeline | PyTorch / LightGBM / Python | ML alpha research & cross-sectional factor pipelines | [Qlib Quickstart Guide](https://aiquantnav.com/en/guides/qlib-start) |
+| **vn.py** | Mature event-driven framework with deep China futures/A-share gateways | Python + C++ gateways | China domestic futures & CTP / broker workflows | [Backtesting Frameworks Compared](https://aiquantnav.com/en/guides/backtest-frameworks-compare) |
+| **backtesting.py** | Minimal, readable event-driven API for learning | Pure Python | First single-asset strategy prototype | [Backtrader & Alternatives](https://aiquantnav.com/en/guides/backtrader-start) |
+| **Backtrader** ⚠️ | Classic API & huge legacy tutorial base (upstream inactive) | Pure Python | Reading legacy tutorials; consider NautilusTrader / VectorBT for new projects | [Backtrader Guide](https://aiquantnav.com/en/guides/backtrader-start) |
+
+📄 Detailed markdown reference: [`docs/backtesting-frameworks-2026.md`](docs/backtesting-frameworks-2026.md)
+
+---
+
+## 2. Market Data APIs (Global + China A-Share)
+
+| Data Source | Markets | Cost / Key Requirement | Best Fit | Guide |
+| :--- | :--- | :--- | :--- | :--- |
+| **AKShare** | China A-shares, HK, US, futures, macro, funds | Free & open-source (no API key) | Fast Python research for China markets (verify data quirks!) | [AKShare Setup](https://aiquantnav.com/en/guides/akshare-data) · [Volume Replay Audit](https://aiquantnav.com/en/guides/akshare-tx-volume-replay) |
+| **Tushare Pro** | China A-shares, fundamentals, financial statements | Points/tiered API token | Structured A-share financial statements & corporate actions | [Tushare vs AKShare](https://aiquantnav.com/en/guides/tushare-vs-akshare) |
+| **yfinance** | Global equities, ETFs, FX | Free unofficial Yahoo wrapper | Quick prototyping & education (not for live production) | [Data Sources Compared](https://aiquantnav.com/en/guides/data-sources-compare) |
+| **OpenBB** | Multi-provider unified interface | Open-source SDK + provider keys | Unified Python schema across multiple vendors | [Data Sources Compared](https://aiquantnav.com/en/guides/data-sources-compare) |
+| **EODHD** | 60+ global exchanges (EOD, fundamentals, splits) | Freemium / paid API key | Affordable commercial-grade global historical data | [EODHD Setup Guide](https://aiquantnav.com/en/guides/eodhd-data) |
+
+📄 Detailed markdown reference: [`docs/market-data-apis-china-global.md`](docs/market-data-apis-china-global.md)
+
+---
+
+## 3. Portfolio Optimization, Overfitting Checks & Financial LLM Agents
+
+- **Portfolio Optimization (`PyPortfolioOpt` vs `Riskfolio-Lib` vs `skfolio`)**: See [`docs/portfolio-optimization-and-llm-agents.md`](docs/portfolio-optimization-and-llm-agents.md) and [Open-Source Quant Tools by Job](https://aiquantnav.com/en/guides/quant-tools-list).
+- **Backtest Overfitting & Statistical Validation**: Tools like **Thuztra** & **thuztra-checks** (PSR, Deflated Sharpe Ratio, PBO/CSCV via Python/MCP) — browse live on [AIQuantNav](https://aiquantnav.com/en/tool/thuztra).
+- **Financial LLM Agents & Research Stacks**: **TradingAgents**, **TradingAgents-CN**, **FinGPT**, **FinRobot**, **RD-Agent**, **Qlib** — see [Open-Source AI Quant Projects Ranked by Category & 7-Day Star Velocity](https://aiquantnav.com/en/guides/ai-quant-projects) and [Docker Deployment Guide](https://aiquantnav.com/en/guides/agent-docker-deploy).
+- **China Broker Terminals (`QMT` vs `PTrade` vs `JoinQuant` / `RiceQuant`)**: [QMT vs PTrade Guide](https://aiquantnav.com/en/guides/qmt-vs-ptrade) · [6 Platforms Compared](https://aiquantnav.com/en/guides/quant-platforms-compare).
+
+---
+
+## 中文快速导航（AI 量化导航）
+
+- **开源量化工具库首页（700+ 每日自动更新 Star 走势与维护状态）**：[https://aiquantnav.com/](https://aiquantnav.com/)
+- **选型总纲**：[AI 量化工具怎么选：先数据、再回测、再模拟盘，最后才是 Agent](https://aiquantnav.com/guides/how-to-choose)
+- **回测框架横评**：[九个开源量化回测框架对比](https://aiquantnav.com/guides/backtest-frameworks-compare)
+- **行情数据对比**：[Tushare vs AKShare](https://aiquantnav.com/guides/tushare-vs-akshare) · [免费/付费历史行情数据源横评](https://aiquantnav.com/guides/data-sources-compare)
+- **AI 量化项目榜单**：[GitHub 热门 AI 量化开源项目按用途分类](https://aiquantnav.com/guides/ai-quant-projects)
+- **券商终端实测**：[QMT 与 PTrade 区别与开通门槛](https://aiquantnav.com/guides/qmt-vs-ptrade)
+- **本地零依赖模拟盘账本**：[离线 Python + SQLite 模拟盘验证教程](https://aiquantnav.com/guides/paper-trading)
+
+---
+
+## License
+
+Documentation and comparison tables in this repository are released under the [MIT License](LICENSE).
