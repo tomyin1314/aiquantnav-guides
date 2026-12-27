@@ -19,7 +19,7 @@ Most static `awesome-quant` markdown lists accumulate unmaintained or archived P
 | Papers With Backtest | Academic strategy papers + backtest datasets | Focused on paper reproductions | English only | Web platform |
 | OpenBB | Open-source financial data terminal & SDK | Active data platform (tool itself, not a cross-ecosystem directory) | English primary | Open-source + Hub |
 
-👉 Deep dive: [AIQuantNav vs Awesome Quant, Papers With Backtest & OpenBB (EN)](https://aiquantnav.com/en/guides/aiquantnav-vs-quant-directories) · [中文对比](https://aiquantnav.com/guides/aiquantnav-vs-quant-directories)
+👉 Deep dive: [AIQuantNav vs Awesome Quant, Papers With Backtest & OpenBB (EN)](https://aiquantnav.com/en/guides/aiquantnav-vs-quant-directories) · [中文对比](https://aiquantnav.com/guides/aiquantnav-vs-quant-directories) · Markdown guide: [`docs/open-source-quant-directories-2026.md`](docs/open-source-quant-directories-2026.md)
 
 ---
 
@@ -58,7 +58,7 @@ Is Backtrader still maintained in 2026? Many quant learners start with Backtrade
 
 - **Portfolio Optimization (`PyPortfolioOpt` vs `Riskfolio-Lib` vs `skfolio`)**: See [`docs/portfolio-optimization-and-llm-agents.md`](docs/portfolio-optimization-and-llm-agents.md) and [Open-Source Quant Tools by Job](https://aiquantnav.com/en/guides/quant-tools-list).
 - **Backtest Overfitting & Statistical Validation**: **[purgedcv](https://aiquantnav.com/tool/purgedcv)** (scikit-learn-compatible Purged K-Fold, Embargo, Walk-Forward, CPCV, Deflated & Probabilistic Sharpe Ratio) and specialized microstructure/GPU tools **[Spectre](https://aiquantnav.com/en/tool/spectre)** (PyTorch GPU factor engine), **[PyLOB](https://aiquantnav.com/en/tool/pylob)** (Level 2 limit order book simulator), and **[Orderflow](https://aiquantnav.com/en/tool/orderflow)** (real-time crypto Footprint Candle aggregator).
-- **Financial LLM Agents & Research Stacks**: **TradingAgents**, **TradingAgents-CN**, **Vibe-Trading**, **FinGPT**, **FinRobot**, **RD-Agent**, **Qlib** — see [TradingAgents vs TradingAgents-CN vs Vibe-Trading](https://aiquantnav.com/en/compare/tradingagents-vs-tradingagents-cn-vs-vibe-trading), [Open-Source AI Quant Projects Ranked by Category](https://aiquantnav.com/en/guides/ai-quant-projects), and [Docker Deployment Guide](https://aiquantnav.com/en/guides/agent-docker-deploy).
+- **Financial LLM Agents & Research Stacks**: **TradingAgents**, **TradingAgents-CN**, **Vibe-Trading**, **FinGPT**, **FinRobot**, **RD-Agent**, **Qlib** — see [`docs/bilingual-ai-finance-agents-directory-2026.md`](docs/bilingual-ai-finance-agents-directory-2026.md), [TradingAgents vs TradingAgents-CN vs Vibe-Trading](https://aiquantnav.com/en/compare/tradingagents-vs-tradingagents-cn-vs-vibe-trading), [Open-Source AI Quant Projects Ranked by Category](https://aiquantnav.com/en/guides/ai-quant-projects), and [Docker Deployment Guide](https://aiquantnav.com/en/guides/agent-docker-deploy).
 - **China Broker Terminals (`QMT` vs `PTrade` vs `JoinQuant` / `RiceQuant`)**: [QMT vs PTrade Guide](https://aiquantnav.com/en/guides/qmt-vs-ptrade) · [6 Platforms Compared](https://aiquantnav.com/en/guides/quant-platforms-compare).
 
 ---
