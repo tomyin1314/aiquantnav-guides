@@ -27,7 +27,7 @@
 
 ## Why Maintenance Health Matters in 2026
 
-Static blog posts still recommend libraries whose last upstream release was years ago (`Backtrader`, original `Zipline` rather than maintained forks like `zipline-reloaded`). On [AIQuantNav](https://aiquantnav.com/en/), every repository displays:
+Static blog posts still recommend libraries whose last upstream release was years ago (`Backtrader`, original `Zipline` rather than maintained forks like `zipline-reloaded`). On [AIQuantNav](https://aiquantnav.com/en), every repository displays:
 - **Latest commit timestamp & archived status** pulled daily from GitHub
 - **7-day & historical star velocity**
 - **License classification** (MIT / Apache-2.0 / GPL / AGPL) so commercial and research teams avoid accidental license conflicts.

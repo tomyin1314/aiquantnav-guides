@@ -1,0 +1,9 @@
+market,ticker,note,window,source,status,rows,first_date,last_date,ms
+US,ATVI,Activision Blizzard (acquired Oct 2023),2023-01-01..2023-12-31,yfinance,empty,0,,,2027.0
+US,SIVB,Silicon Valley Bank (delisted Mar 2023),2022-06-01..2023-06-01,yfinance,empty,0,,,2011.1
+CN,sh600086,Oriental Gold Jewelry (delisted Mar 2021),2020-01-01..2021-06-01,akshare_sina,JSONDecodeError: No value to decode,0,,,1732.6
+CN,sh600086,Oriental Gold Jewelry (delisted Mar 2021),2020-01-01..2021-06-01,akshare_tx,ok,265,2020-01-02,2021-03-10,6684.3
+CN,sh600086,Oriental Gold Jewelry (delisted Mar 2021),2020-01-01..2021-06-01,yfinance,empty,0,,,1035.9
+CN,sz000018,Shencheng A Tui (delisted Jan 2020),2019-01-01..2020-03-01,akshare_sina,JSONDecodeError: No value to decode,0,,,1639.7
+CN,sz000018,Shencheng A Tui (delisted Jan 2020),2019-01-01..2020-03-01,akshare_tx,ok,229,2019-01-02,2020-01-06,8371.2
+CN,sz000018,Shencheng A Tui (delisted Jan 2020),2019-01-01..2020-03-01,yfinance,empty,0,,,1449.9

@@ -44,13 +44,30 @@ Is Backtrader still maintained in 2026? Many quant learners start with Backtrade
 
 | Data Source | Markets | Cost / Key Requirement | Best Fit | Guide |
 | :--- | :--- | :--- | :--- | :--- |
-| **AKShare** | China A-shares, HK, US, futures, macro, funds | Free & open-source (no API key) | Fast Python research for China markets (verify data quirks!) | [AKShare Setup](https://aiquantnav.com/en/guides/akshare-data) · [Volume Replay Audit](https://aiquantnav.com/en/guides/akshare-tx-volume-replay) |
+| **AKShare** | China A-shares, HK, US, futures, macro, funds | Free & open-source (no API key) | Fast Python research for China markets (verify unit & adjustment quirks!) | [AKShare Setup](https://aiquantnav.com/en/guides/akshare-data) · [Volume Replay Audit (EN)](https://aiquantnav.com/en/guides/akshare-tx-volume-replay) · [中文排障](https://aiquantnav.com/guides/akshare-tx-volume-replay) |
 | **Tushare Pro** | China A-shares, fundamentals, financial statements | Points/tiered API token | Structured A-share financial statements & corporate actions | [Tushare vs AKShare](https://aiquantnav.com/en/guides/tushare-vs-akshare) |
-| **yfinance** | Global equities, ETFs, FX | Free unofficial Yahoo wrapper | Quick prototyping & education (not for live production) | [Data Sources Compared](https://aiquantnav.com/en/guides/data-sources-compare) |
+| **yfinance** | Global equities, ETFs, FX | Free unofficial Yahoo wrapper | Quick prototyping & education (check `.SS` zero-volume bars & delisted gaps) | [Data Sources Compared](https://aiquantnav.com/en/guides/data-sources-compare) · [2026 Live API Benchmark](https://aiquantnav.com/en/guides/free-market-data-benchmark) |
 | **OpenBB** | Multi-provider unified interface | Open-source SDK + provider keys | Unified Python schema across multiple vendors | [Data Sources Compared](https://aiquantnav.com/en/guides/data-sources-compare) |
-| **EODHD** | 60+ global exchanges (EOD, fundamentals, splits) | Freemium / paid API key | Affordable commercial-grade global historical data | [EODHD Setup Guide](https://aiquantnav.com/en/guides/eodhd-data) |
+| **EODHD** | 60+ global exchanges (EOD, fundamentals, splits) | Freemium / paid API key (`demo` token available) | Affordable commercial-grade global historical data | [EODHD Setup Guide](https://aiquantnav.com/en/guides/eodhd-data) · [2026 Live API Benchmark](https://aiquantnav.com/en/guides/free-market-data-benchmark) |
 
 📄 Detailed markdown reference: [`docs/market-data-apis-china-global.md`](docs/market-data-apis-china-global.md)
+
+---
+
+## Runnable Verification Scripts & Raw Datasets (`scripts/` + `data/`)
+
+All scripts below run with **zero personal API keys** and write reproducible CSV/JSON outputs:
+
+| Script | What It Verifies | Companion Guide (EN / 中文) | Saved Snapshot |
+| :--- | :--- | :--- | :--- |
+| [`scripts/akshare_volume_audit.py`](scripts/akshare_volume_audit.py) | Cross-checks AKShare Sina / Tencent / EastMoney & `yfinance` daily volume units across 4 A-share boards (`sz000651`, `sz300533`, `sh600519`, `sh688981`) plus auxiliary `amount / volume` range checks | [AKShare Volume Replay (EN)](https://aiquantnav.com/en/guides/akshare-tx-volume-replay) · [中文版](https://aiquantnav.com/guides/akshare-tx-volume-replay) | [`data/akshare-volume-audit-2026-12-28.csv`](data/akshare-volume-audit-2026-12-28.csv) |
+| [`scripts/market_data_benchmark.py`](scripts/market_data_benchmark.py) | 3-year (`2024–2026`) live error benchmark: US `yfinance` vs `EODHD demo` (`749` trading days, 6 tickers), China A-share adjusted-return drift (`qfq` vs `hfq` vs `Adj Close`, up to `+16.37pp` distortion), `yfinance` `.SS` zero-volume bars, and delisted survivorship checks (`ATVI`, `SIVB`, `sh600086`, `sz000018`) | [Free Market Data Benchmark (EN)](https://aiquantnav.com/en/guides/free-market-data-benchmark) · [中文实测报告](https://aiquantnav.com/guides/free-market-data-benchmark) | [`data/benchmark-summary-2026-12-28.json`](data/benchmark-summary-2026-12-28.json) |
+
+```bash
+pip install akshare yfinance pandas numpy requests
+python scripts/akshare_volume_audit.py --out-csv data/akshare-volume-audit-local.csv
+python scripts/market_data_benchmark.py --out-dir data/local-run
+```
 
 ---
 
@@ -68,7 +85,7 @@ Is Backtrader still maintained in 2026? Many quant learners start with Backtrade
 - **开源量化工具库首页（700+ 每日自动更新 Star 走势与维护状态）**：[https://aiquantnav.com/](https://aiquantnav.com/)
 - **选型总纲**：[AI 量化工具怎么选：先数据、再回测、再模拟盘，最后才是 Agent](https://aiquantnav.com/guides/how-to-choose)
 - **回测框架横评**：[九个开源量化回测框架对比](https://aiquantnav.com/guides/backtest-frameworks-compare)
-- **行情数据对比**：[Tushare vs AKShare](https://aiquantnav.com/guides/tushare-vs-akshare) · [免费/付费历史行情数据源横评](https://aiquantnav.com/guides/data-sources-compare)
+- **行情数据对比与实测**：[免费行情接口实测误差报告（yfinance / AKShare / EODHD）](https://aiquantnav.com/guides/free-market-data-benchmark) · [AKShare 成交量差异排障记录](https://aiquantnav.com/guides/akshare-tx-volume-replay) · [Tushare vs AKShare](https://aiquantnav.com/guides/tushare-vs-akshare) · [数据源横评](https://aiquantnav.com/guides/data-sources-compare)
 - **AI 量化项目榜单**：[GitHub 热门 AI 量化开源项目按用途分类](https://aiquantnav.com/guides/ai-quant-projects)
 - **券商终端实测**：[QMT 与 PTrade 区别与开通门槛](https://aiquantnav.com/guides/qmt-vs-ptrade)
 - **本地零依赖模拟盘账本**：[离线 Python + SQLite 模拟盘验证教程](https://aiquantnav.com/guides/paper-trading)
