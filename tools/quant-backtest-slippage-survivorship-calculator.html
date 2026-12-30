@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quant Backtest Slippage &amp; Survivorship Calculator | AIQuantNav</title>
+  <meta name="description" content="Offline quant backtest reality-check calculator for A-shares, US equities, and crypto perps: audit slippage, ¥5 min-fee traps, and survivorship bias.">
+  <link rel="canonical" href="https://tomyin1314.github.io/aiquantnav-guides/tools/quant-backtest-slippage-survivorship-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quant Backtest Slippage &amp; Survivorship Calculator | AIQuantNav">
+  <meta property="og:description" content="Offline quant backtest reality-check calculator for A-shares, US equities, and crypto perps: audit slippage, ¥5 min-fee traps, and survivorship bias.">
+  <meta property="og:url" content="https://tomyin1314.github.io/aiquantnav-guides/tools/quant-backtest-slippage-survivorship-calculator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./assets/aiquantnav-tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AIQuantNav Quant Backtest Reality-Check & Execution-Drag Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (100% Client-Side Browser ES Module)",
+        "url": "https://tomyin1314.github.io/aiquantnav-guides/tools/quant-backtest-slippage-survivorship-calculator.html",
+        "description": "Interactive quantitative backtest execution-drag and data-bias auditing calculator covering China A-shares (stamp duty, ¥5 minimum commission trap, limit-up/down adverse selection), US equities (SEC/FINRA fees, square-root ADV market impact, short borrow), and Crypto perpetuals (maker/taker tiers, 8h funding drag).",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AIQuantNav",
+          "url": "https://aiquantnav.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AIQuantNav Directory",
+            "item": "https://aiquantnav.com/en"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Quant Audit Tools",
+            "item": "https://tomyin1314.github.io/aiquantnav-guides/tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Quant Backtest Reality-Check Calculator",
+            "item": "https://tomyin1314.github.io/aiquantnav-guides/tools/quant-backtest-slippage-survivorship-calculator.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does the China A-share ¥5 minimum commission destroy small-account micro-cap backtests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At a quoted broker commission of 1.5 bps (0.015%), an order must reach ¥33,333.33 to generate ¥5.00 in proportional commission. A ¥100,000 retail account holding 30 micro-cap stocks with 50% position turnover places ~¥1,667 orders, pushing the effective commission from 1.5 bps to 30.0 bps per side (1,500 bps/yr at 25x one-way turnover)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are one-way vs two-way annual turnover multiples applied to stamp duty and commissions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 1x annual one-way turnover multiple means buying 100% and selling 100% of portfolio notional per year (200% two-way). Sell-side-only fees such as China A-share stamp duty (5 bps) or US SEC Section 31 fees apply once per 1x one-way turnover, while two-sided costs (commissions, CSI transfer fees, bid-ask half-spreads, and slippage) apply twice (2x)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does perpetual futures funding drag accumulate in crypto momentum strategies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Major crypto perpetual venues settle funding every 8 hours (3 times/day = 1,095 settlements/year). Even a baseline 1.0 bps (0.01%) adverse funding rate per 8h compounds to 1,095 bps (10.95%/year) at 1.0x continuous net long exposure before exchange maker/taker fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What survivorship and look-ahead bias haircut should I apply to small-cap equity backtests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Academic and practitioner audits show that excluding delisted tickers, delisting consolidation periods, and Point-in-Time financial reporting lags inflates small-cap multi-factor CAGR by 150 to 450 bps per year."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="https://aiquantnav.com/en">
+        <span class="brand-badge" aria-hidden="true">AQ</span>
+        <span data-i18n="en">AIQuantNav · Quant Engineering Tools</span>
+        <span data-i18n="zh">AI 量化导航 · 回测去偏与成本审计工具</span>
+      </a>
+      <div class="nav-controls">
+        <a class="nav-link" href="./index.html">
+          <span data-i18n="en">All Tools &amp; Guides</span>
+          <span data-i18n="zh">工具与排障指南汇总</span>
+        </a>
+        <a class="nav-link" href="https://aiquantnav.com/en/guides/backtest-frameworks-compare">
+          <span data-i18n="en">9 Backtesters Compared</span>
+          <span data-i18n="zh">9大回测框架横评</span>
+        </a>
+        <button type="button" class="btn-pill" id="btn-lang-toggle" aria-label="Switch language EN / 中文">
+          <span data-i18n="en">中文界面</span>
+          <span data-i18n="zh">English UI</span>
+        </button>
+        <button type="button" class="btn-pill" id="btn-theme-toggle" aria-label="Toggle dark/light theme">
+          <span aria-hidden="true">◐</span>
+          <span data-i18n="en">Theme</span>
+          <span data-i18n="zh">主题</span>
+        </button>
+        <a class="btn-pill btn-primary" href="https://aiquantnav.com/">
+          <span data-i18n="en">700+ Quant Repos ↗</span>
+          <span data-i18n="zh">浏览 700+ 量化开源库 ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://aiquantnav.com/en">AIQuantNav</a>
+      <span aria-hidden="true">/</span>
+      <a href="./index.html">
+        <span data-i18n="en">Tools Hub</span>
+        <span data-i18n="zh">量化工具集</span>
+      </a>
+      <span aria-hidden="true">/</span>
+      <span>
+        <span data-i18n="en">Quant Backtest Reality-Check Calculator</span>
+        <span data-i18n="zh">量化回测真实成本与偏差审计计算器</span>
+      </span>
+    </nav>
+
+    <section class="hero-box">
+      <span class="hero-chip">
+        <span data-i18n="en">100% LOCAL BROWSER ENGINE · ZERO DATA UPLOAD · A-SHARE / US / CRYPTO</span>
+        <span data-i18n="zh">100% 浏览器本地计算 · 零网络请求 · 支持 A股 / 美股 / 加密永续</span>
+      </span>
+      <h1>
+        <span data-i18n="en">Quant Backtest Reality-Check &amp; Execution-Drag Calculator</span>
+        <span data-i18n="zh">量化回测真实性检验与交易磨损计算器（滑点 · 免五陷阱 · 幸存者偏差）</span>
+      </h1>
+      <p class="hero-sub">
+        <span data-i18n="en">Stress-test headline paper Sharpe and CAGR against real market microstructure: China A-share ¥5 minimum-commission escalation, stamp duty, and limit-up/down adverse selection; US small-cap square-root ADV market impact and short borrow; Crypto perp maker/taker tiers and 8-hour funding drag.</span>
+        <span data-i18n="zh">将纸面高夏普回测还原至真实微观交易结构：精确测算 A股「不免五」5元最低佣金倍增效应、印花税、涨停买不进/跌停卖不出逆向选择损耗，美股小盘股 ADV 平方根冲击与融券成本，以及加密永续合约 Taker 手续费与每 8 小时资金费率复利磨损。</span>
+      </p>
+    </section>
+
+    <section class="preset-section" aria-label="One-click strategy presets">
+      <div class="section-label">
+        <span data-i18n="en">1-Click Strategy Reality Presets (Click to Load)</span>
+        <span data-i18n="zh">一键加载典型量化策略预设（点击切换）</span>
+      </div>
+      <div class="preset-grid" id="preset-grid">
+        <button type="button" class="preset-btn active" data-preset="cn_microcap_weekly">
+          <span class="preset-title" data-i18n="en">1. A-Share Micro-Cap Weekly (¥100k, No ¥5 Exempt)</span>
+          <span class="preset-title" data-i18n="zh">1. A股小微盘周频轮动（10万散户 · 不免五 · 25倍换手）</span>
+          <span class="preset-desc" data-i18n="en">38% paper CAGR collapses under ¥5 min order fees, limit-hits &amp; shell survivorship.</span>
+          <span class="preset-desc" data-i18n="zh">揭秘 38% 纸面年化如何在5元最低佣金、涨跌停滑点与退市偏差下变成负收益。</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="cn_csi500_multifactor">
+          <span class="preset-title" data-i18n="en">2. A-Share CSI 500 Multi-Factor (¥2M, 8x Turnover)</span>
+          <span class="preset-title" data-i18n="zh">2. A股中证500中频多因子（200万账户 · 8倍换手）</span>
+          <span class="preset-desc" data-i18n="en">Institutional order sizing &amp; moderate 8x turnover retains &gt;75% of gross alpha.</span>
+          <span class="preset-desc" data-i18n="zh">单笔金额跨过免五门槛且换手克制，扣费去偏后仍具备稳健实盘正夏普。</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="us_smallcap_meanrev">
+          <span class="preset-title" data-i18n="en">3. US Small-Cap Daily Mean-Rev ($50k, ADV Impact)</span>
+          <span class="preset-title" data-i18n="zh">3. 美股小盘股日频均值回归（$50k · 价差与冲击）</span>
+          <span class="preset-desc" data-i18n="en">Tests $1 min ticket, wide small-cap spreads, sqrt ADV slippage &amp; short borrow.</span>
+          <span class="preset-desc" data-i18n="zh">计入按股最低$1佣金、小盘宽价差、订单占ADV平方根冲击及融券利息。</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="crypto_perp_4h_momentum">
+          <span class="preset-title" data-i18n="en">4. Crypto Perp 4H Momentum (10x/Mo + 8h Funding)</span>
+          <span class="preset-title" data-i18n="zh">4. 加密永续合约 4H 动量（月10倍换手 + 资金费率）</span>
+          <span class="preset-desc" data-i18n="en">120x annual turnover at 80% taker fills + 1,095 annual funding intervals.</span>
+          <span class="preset-desc" data-i18n="zh">年120倍换手 Taker 吃单费率叠加每年 1,095 次资金费率结算的真实磨损。</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="calc-layout">
+      <!-- LEFT INPUTS PANEL -->
+      <aside class="panel-card" aria-label="Backtest and market microstructure parameters">
+        <h2 class="panel-title">
+          <span data-i18n="en">Strategy &amp; Microstructure Inputs</span>
+          <span data-i18n="zh">回测指标与微观交易成本参数</span>
+        </h2>
+
+        <div class="regime-tabs" role="tablist" aria-label="Market Regime">
+          <button type="button" class="regime-tab active" data-regime="CN_ASHARE">
+            <span data-i18n="en">China A-Shares</span>
+            <span data-i18n="zh">中国 A股</span>
+          </button>
+          <button type="button" class="regime-tab" data-regime="US_EQUITY">
+            <span data-i18n="en">US Equities</span>
+            <span data-i18n="zh">美股股票</span>
+          </button>
+          <button type="button" class="regime-tab" data-regime="CRYPTO_PERP">
+            <span data-i18n="en">Crypto Perps</span>
+            <span data-i18n="zh">加密永续/现货</span>
+          </button>
+        </div>
+
+        <form id="calc-form" novalidate>
+          <div class="form-group-title">
+            <span data-i18n="en">1. Paper Backtest &amp; Portfolio Sizing</span>
+            <span data-i18n="zh">1. 纸面回测结果与组合仓位规模</span>
+          </div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="paperCagrPct">
+                <span data-i18n="en">Paper CAGR (%/yr)</span>
+                <span data-i18n="zh">纸面年化收益 (%)</span>
+              </label>
+              <input type="number" id="paperCagrPct" step="0.5" value="38.0">
+            </div>
+            <div class="field">
+              <label for="annualVolatilityPct">
+                <span data-i18n="en">Annual Volatility (%)</span>
+                <span data-i18n="zh">年化波动率 (%)</span>
+              </label>
+              <input type="number" id="annualVolatilityPct" step="0.5" min="0.5" value="28.0">
+            </div>
+            <div class="field">
+              <label for="paperMaxDrawdownPct">
+                <span data-i18n="en">Paper Max DD (%)</span>
+                <span data-i18n="zh">纸面最大回撤 (%)</span>
+              </label>
+              <input type="number" id="paperMaxDrawdownPct" step="0.5" min="0" max="99" value="22.0">
+            </div>
+            <div class="field">
+              <label for="backtestYears">
+                <span data-i18n="en">Backtest Years</span>
+                <span data-i18n="zh">回测年数 (Years)</span>
+              </label>
+              <input type="number" id="backtestYears" step="0.5" min="0.5" max="30" value="5">
+            </div>
+            <div class="field">
+              <label for="portfolioCapital">
+                <span data-i18n="en">Account Capital (<span class="cur-sym">¥</span>)</span>
+                <span data-i18n="zh">账户总本金 (<span class="cur-sym">¥</span>)</span>
+              </label>
+              <input type="number" id="portfolioCapital" step="10000" min="1000" value="100000">
+            </div>
+            <div class="field">
+              <label for="numPositions">
+                <span data-i18n="en">Holdings Count (N)</span>
+                <span data-i18n="zh">同时持仓只数 (N)</span>
+              </label>
+              <input type="number" id="numPositions" step="1" min="1" max="500" value="30">
+            </div>
+            <div class="field">
+              <label for="annualOneWayTurnoverMultiple">
+                <span data-i18n="en">Annual 1-Way Turnover (x)</span>
+                <span data-i18n="zh">年化单边换手倍数 (x)</span>
+              </label>
+              <input type="number" id="annualOneWayTurnoverMultiple" step="0.5" min="0" value="25.0">
+              <span class="field-hint">
+                <span data-i18n="en">12x = 1,200% buy + 1,200% sell/yr</span>
+                <span data-i18n="zh">25x = 每年买入25倍 + 卖出25倍</span>
+              </span>
+            </div>
+            <div class="field">
+              <label for="avgTurnoverPerRebalance">
+                <span data-i18n="en">Order Fraction / Reb (0–1)</span>
+                <span data-i18n="zh">单次调仓比例 (0–1)</span>
+              </label>
+              <input type="number" id="avgTurnoverPerRebalance" step="0.05" min="0.01" max="1" value="0.50">
+              <span class="field-hint">
+                <span data-i18n="en">Sizes per-stock order notional</span>
+                <span data-i18n="zh">决定单笔委托金额与免五门槛</span>
+              </span>
+            </div>
+            <div class="field">
+              <label for="rebalancesPerYear">
+                <span data-i18n="en">Rebalances / Year</span>
+                <span data-i18n="zh">每年调仓次数</span>
+              </label>
+              <input type="number" id="rebalancesPerYear" step="1" min="1" max="2000" value="50">
+            </div>
+            <div class="field">
+              <label for="riskFreeRatePct">
+                <span data-i18n="en">Risk-Free Rate (%)</span>
+                <span data-i18n="zh">无风险利率 (%)</span>
+              </label>
+              <input type="number" id="riskFreeRatePct" step="0.1" value="1.8">
+            </div>
+          </div>
+
+          <!-- REGIME 1: CHINA A-SHARES -->
+          <div id="fields-CN_ASHARE" class="regime-fields">
+            <div class="form-group-title">
+              <span data-i18n="en">2. China A-Share Fees, ¥5 Trap &amp; Price Limits</span>
+              <span data-i18n="zh">2. A股佣金、5元最低收费与涨跌停限制</span>
+            </div>
+            <div class="input-grid">
+              <div class="field full">
+                <label class="checkbox-row" for="minFiveExempt">
+                  <input type="checkbox" id="minFiveExempt">
+                  <span data-i18n="en">Exempt from ¥5 Minimum Commission per Order (免五账户)</span>
+                  <span data-i18n="zh">已开通「免五」（免除单笔最低 5 元佣金限制）</span>
+                </label>
+              </div>
+              <div class="field">
+                <label for="cnCommissionBps">
+                  <span data-i18n="en">Broker Comm (bps/side)</span>
+                  <span data-i18n="zh">券商佣金 (bps/单边)</span>
+                </label>
+                <input type="number" id="cnCommissionBps" step="0.1" min="0" value="1.5">
+                <span class="field-hint">1.5 bps = 万1.5 (0.015%)</span>
+              </div>
+              <div class="field">
+                <label for="minCommissionRmb">
+                  <span data-i18n="en">Min Fee / Order (¥)</span>
+                  <span data-i18n="zh">单笔最低佣金 (¥)</span>
+                </label>
+                <input type="number" id="minCommissionRmb" step="1" min="0" value="5.0">
+              </div>
+              <div class="field">
+                <label for="stampDutyBps">
+                  <span data-i18n="en">Sell Stamp Duty (bps)</span>
+                  <span data-i18n="zh">卖出印花税 (bps)</span>
+                </label>
+                <input type="number" id="stampDutyBps" step="0.5" min="0" value="5.0">
+                <span class="field-hint">
+                  <span data-i18n="en">5 bps (post-Aug 2023) / 10 bps (old)</span>
+                  <span data-i18n="zh">现行半征 5 bps (千0.5)；旧制 10 bps</span>
+                </span>
+              </div>
+              <div class="field">
+                <label for="transferFeeBps">
+                  <span data-i18n="en">CSI Transfer Fee (bps)</span>
+                  <span data-i18n="zh">中登过户费 (bps/双边)</span>
+                </label>
+                <input type="number" id="transferFeeBps" step="0.05" min="0" value="0.1">
+                <span class="field-hint">0.1 bps = 十万分之一</span>
+              </div>
+              <div class="field">
+                <label for="cnHalfSpreadBps">
+                  <span data-i18n="en">Half-Spread &amp; Slip (bps)</span>
+                  <span data-i18n="zh">单边盘口价差与冲击 (bps)</span>
+                </label>
+                <input type="number" id="cnHalfSpreadBps" step="0.5" min="0" value="12.0">
+              </div>
+              <div class="field">
+                <label for="boardLimitPct">
+                  <span data-i18n="en">Board Limit (%)</span>
+                  <span data-i18n="zh">板块涨跌停幅度 (%)</span>
+                </label>
+                <select id="boardLimitPct">
+                  <option value="10" selected>10% (Main Board / 主板)</option>
+                  <option value="20">20% (ChiNext &amp; STAR / 双创)</option>
+                  <option value="5">5% (ST / *ST 风险警示)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="limitUpSignalPct">
+                  <span data-i18n="en">% Buys Hit Limit-Up</span>
+                  <span data-i18n="zh">涨停买不进信号占比 (%)</span>
+                </label>
+                <input type="number" id="limitUpSignalPct" step="0.5" min="0" max="100" value="3.0">
+              </div>
+              <div class="field">
+                <label for="limitDownSignalPct">
+                  <span data-i18n="en">% Sells Trapped Limit-Down</span>
+                  <span data-i18n="zh">跌停卖不出信号占比 (%)</span>
+                </label>
+                <input type="number" id="limitDownSignalPct" step="0.5" min="0" max="100" value="2.5">
+              </div>
+            </div>
+          </div>
+
+          <!-- REGIME 2: US EQUITIES -->
+          <div id="fields-US_EQUITY" class="regime-fields" hidden>
+            <div class="form-group-title">
+              <span data-i18n="en">2. US Equity Fees, ADV Impact &amp; Short Borrow</span>
+              <span data-i18n="zh">2. 美股监管规费、ADV 市场冲击与融券成本</span>
+            </div>
+            <div class="input-grid">
+              <div class="field">
+                <label for="commissionPerShareUsd">
+                  <span data-i18n="en">Fee / Share ($/sh)</span>
+                  <span data-i18n="zh">按股佣金 ($/股)</span>
+                </label>
+                <input type="number" id="commissionPerShareUsd" step="0.001" min="0" value="0.005">
+              </div>
+              <div class="field">
+                <label for="minOrderCommissionUsd">
+                  <span data-i18n="en">Min Ticket Fee ($)</span>
+                  <span data-i18n="zh">单笔最低佣金 ($)</span>
+                </label>
+                <input type="number" id="minOrderCommissionUsd" step="0.25" min="0" value="1.00">
+              </div>
+              <div class="field">
+                <label for="avgSharePriceUsd">
+                  <span data-i18n="en">Avg Share Price ($)</span>
+                  <span data-i18n="zh">平均股价 ($)</span>
+                </label>
+                <input type="number" id="avgSharePriceUsd" step="1" min="0.5" value="18.0">
+              </div>
+              <div class="field">
+                <label for="secFeeBps">
+                  <span data-i18n="en">SEC Sec.31 Sell (bps)</span>
+                  <span data-i18n="zh">SEC 卖出规费 (bps)</span>
+                </label>
+                <input type="number" id="secFeeBps" step="0.02" min="0" value="0.28">
+              </div>
+              <div class="field">
+                <label for="usHalfSpreadBps">
+                  <span data-i18n="en">Half Bid-Ask Spread (bps)</span>
+                  <span data-i18n="zh">单边买卖价差 (bps)</span>
+                </label>
+                <input type="number" id="usHalfSpreadBps" step="0.5" min="0" value="9.5">
+              </div>
+              <div class="field">
+                <label for="stockAdvUsd">
+                  <span data-i18n="en">Stock Daily ADV ($)</span>
+                  <span data-i18n="zh">标的日均成交额 ADV ($)</span>
+                </label>
+                <input type="number" id="stockAdvUsd" step="50000" min="10000" value="350000">
+              </div>
+              <div class="field">
+                <label for="impactCoeff">
+                  <span data-i18n="en">Sqrt Impact Coeff (η)</span>
+                  <span data-i18n="zh">平方根冲击系数 (η)</span>
+                </label>
+                <input type="number" id="impactCoeff" step="0.05" min="0" value="0.40">
+              </div>
+              <div class="field">
+                <label for="shortGrossExposureRatio">
+                  <span data-i18n="en">Short Gross Ratio (0–2)</span>
+                  <span data-i18n="zh">空头总敞口比例 (0–2)</span>
+                </label>
+                <input type="number" id="shortGrossExposureRatio" step="0.1" min="0" value="0.30">
+              </div>
+              <div class="field full">
+                <label for="shortBorrowFeeAnnualBps">
+                  <span data-i18n="en">Short-Borrow Fee Rate (bps/yr)</span>
+                  <span data-i18n="zh">融券年化费率 (bps/年)</span>
+                </label>
+                <input type="number" id="shortBorrowFeeAnnualBps" step="25" min="0" value="280">
+              </div>
+            </div>
+          </div>
+
+          <!-- REGIME 3: CRYPTO PERPS -->
+          <div id="fields-CRYPTO_PERP" class="regime-fields" hidden>
+            <div class="form-group-title">
+              <span data-i18n="en">2. Crypto Maker/Taker Tiers &amp; 8h Perp Funding</span>
+              <span data-i18n="zh">2. 加密合约挂吃单费率与 8h 资金费率磨损</span>
+            </div>
+            <div class="input-grid">
+              <div class="field">
+                <label for="makerFeeBps">
+                  <span data-i18n="en">Maker Fee (bps)</span>
+                  <span data-i18n="zh">Maker 挂单费率 (bps)</span>
+                </label>
+                <input type="number" id="makerFeeBps" step="0.5" value="2.0">
+              </div>
+              <div class="field">
+                <label for="takerFeeBps">
+                  <span data-i18n="en">Taker Fee (bps)</span>
+                  <span data-i18n="zh">Taker 吃单费率 (bps)</span>
+                </label>
+                <input type="number" id="takerFeeBps" step="0.5" min="0" value="5.0">
+              </div>
+              <div class="field">
+                <label for="takerFillRatio">
+                  <span data-i18n="en">Taker Fill Share (0–1)</span>
+                  <span data-i18n="zh">Taker 吃单成交占比 (0–1)</span>
+                </label>
+                <input type="number" id="takerFillRatio" step="0.05" min="0" max="1" value="0.80">
+              </div>
+              <div class="field">
+                <label for="fundingRatePer8hBps">
+                  <span data-i18n="en">Funding / 8h (bps)</span>
+                  <span data-i18n="zh">每8小时资金费率 (bps)</span>
+                </label>
+                <input type="number" id="fundingRatePer8hBps" step="0.1" value="1.1">
+                <span class="field-hint">1.0 bps = 0.01% / 8h</span>
+              </div>
+              <div class="field">
+                <label for="netLongBiasExposure">
+                  <span data-i18n="en">Net Crowded Bias (x)</span>
+                  <span data-i18n="zh">平均净支付费率敞口 (x)</span>
+                </label>
+                <input type="number" id="netLongBiasExposure" step="0.05" min="0" value="0.75">
+              </div>
+              <div class="field">
+                <label for="cryptoHalfSpreadBps">
+                  <span data-i18n="en">Half Book Spread (bps)</span>
+                  <span data-i18n="zh">盘口半价差 (bps)</span>
+                </label>
+                <input type="number" id="cryptoHalfSpreadBps" step="0.5" min="0" value="2.5">
+              </div>
+              <div class="field full">
+                <label for="volatilitySlippageBps">
+                  <span data-i18n="en">Breakout Volatility Slippage (bps/side)</span>
+                  <span data-i18n="zh">突破行情扫盘滑点 (bps/单边)</span>
+                </label>
+                <input type="number" id="volatilitySlippageBps" step="0.5" min="0" value="4.5">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group-title">
+            <span data-i18n="en">3. Historical Data-Bias Haircuts</span>
+            <span data-i18n="zh">3. 历史数据幸存者偏差与未来函数扣减</span>
+          </div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="survivorshipBiasBpsPerYear">
+                <span data-i18n="en">Survivorship Bias (bps/yr)</span>
+                <span data-i18n="zh">幸存者偏差扣减 (bps/年)</span>
+              </label>
+              <input type="number" id="survivorshipBiasBpsPerYear" step="10" min="0" value="380">
+              <span class="field-hint">
+                <span data-i18n="en">150–450 bps typical for small-caps</span>
+                <span data-i18n="zh">小微盘漏算退市常虚增 150–450 bps</span>
+              </span>
+            </div>
+            <div class="field">
+              <label for="lookAheadLeakageBpsPerYear">
+                <span data-i18n="en">PIT / qfq Leakage (bps/yr)</span>
+                <span data-i18n="zh">财报滞后/前复权泄露 (bps/年)</span>
+              </label>
+              <input type="number" id="lookAheadLeakageBpsPerYear" step="10" min="0" value="120">
+            </div>
+          </div>
+        </form>
+      </aside>
+
+      <!-- RIGHT RESULTS PANEL -->
+      <section aria-live="polite">
+        <div class="panel-card">
+          <div class="verdict-banner" id="verdict-banner" data-verdict="PAPER_ILLUSION">
+            <div>
+              <div class="verdict-badge-text" id="verdict-text">PAPER ILLUSION — NET NEGATIVE</div>
+              <div class="verdict-sub" id="verdict-sub">Execution friction &amp; survivorship haircut exceed gross paper alpha.</div>
+            </div>
+            <div class="kpi-value" id="verdict-retention">0% Alpha Retained</div>
+          </div>
+
+          <div class="trap-alert" id="order-diagnostic-alert"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span data-i18n="en">Realistic Net CAGR</span>
+                <span data-i18n="zh">真实扣费去偏年化 (Net CAGR)</span>
+              </div>
+              <div class="kpi-value" id="kpi-net-cagr">--</div>
+              <div class="kpi-compare" id="kpi-paper-cagr">Paper: --</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span data-i18n="en">Realistic Net Sharpe</span>
+                <span data-i18n="zh">真实净夏普比率 (Net Sharpe)</span>
+              </div>
+              <div class="kpi-value" id="kpi-net-sharpe">--</div>
+              <div class="kpi-compare" id="kpi-paper-sharpe">Paper Sharpe: --</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span data-i18n="en">Terminal 100k Wealth</span>
+                <span data-i18n="zh">10万基准期末真实净值</span>
+              </div>
+              <div class="kpi-value" id="kpi-net-wealth">--</div>
+              <div class="kpi-compare" id="kpi-paper-wealth">Paper: --</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span data-i18n="en">Est. Adjusted Max DD</span>
+                <span data-i18n="zh">估计真实最大回撤</span>
+              </div>
+              <div class="kpi-value" id="kpi-adj-dd">--</div>
+              <div class="kpi-compare" id="kpi-paper-dd">Paper DD: --</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span data-i18n="en">Total Annual Cost + Bias</span>
+                <span data-i18n="zh">年化总摩擦与偏差损耗</span>
+              </div>
+              <div class="kpi-value val-bad" id="kpi-total-drag">--</div>
+              <div class="kpi-compare" id="kpi-exec-only">Direct exec: --</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span data-i18n="en">Breakeven Alpha / Round-Trip</span>
+                <span data-i18n="zh">单轮换仓盈亏平衡门槛</span>
+              </div>
+              <div class="kpi-value" id="kpi-breakeven-bps">--</div>
+              <div class="kpi-compare" id="kpi-direct-rt-bps">Direct trade cost: --</div>
+            </div>
+          </div>
+
+          <h3 class="panel-title">
+            <span data-i18n="en">Paper vs. Realistic Net Equity Curve (100,000 Benchmark Base)</span>
+            <span data-i18n="zh">纸面回测净值 vs 真实扣费去偏净值曲线（100,000 基准本金）</span>
+          </h3>
+          <div class="chart-wrap" id="svg-chart-container"></div>
+
+          <h3 class="panel-title">
+            <span data-i18n="en">Annualized Cost &amp; Data-Bias Haircut Waterfall</span>
+            <span data-i18n="zh">年化交易磨损与数据偏差瀑布拆解表</span>
+          </h3>
+          <div style="overflow-x:auto;">
+            <table class="breakdown-table">
+              <thead>
+                <tr>
+                  <th>
+                    <span data-i18n="en">Drag Component</span>
+                    <span data-i18n="zh">损耗分项</span>
+                  </th>
+                  <th class="num">bps / yr</th>
+                  <th class="num">% / yr</th>
+                  <th>
+                    <span data-i18n="en">Share of Drag</span>
+                    <span data-i18n="zh">占总磨损比例</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="export-bar">
+            <button type="button" class="btn-pill btn-primary" id="btn-export-md">
+              <span data-i18n="en">Download Markdown Audit (.md)</span>
+              <span data-i18n="zh">下载 Markdown 审计报告 (.md)</span>
+            </button>
+            <button type="button" class="btn-pill" id="btn-export-csv">
+              <span data-i18n="en">Download CSV Data (.csv)</span>
+              <span data-i18n="zh">导出 CSV 明细表 (.csv)</span>
+            </button>
+            <button type="button" class="btn-pill" id="btn-copy-md">
+              <span data-i18n="en">Copy Markdown Report</span>
+              <span data-i18n="zh">复制 Markdown 摘要</span>
+            </button>
+            <span class="export-status" id="export-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- FLYWHEEL CTA -->
+        <div class="cta-flywheel">
+          <h2>
+            <span data-i18n="en">Next Step: Fix Your Data Pipeline &amp; Pick Production-Grade Backtest Tools on AIQuantNav</span>
+            <span data-i18n="zh">下一步：在 AI 量化导航（AIQuantNav）排查数据未来函数并升级生产级回测工具</span>
+          </h2>
+          <p style="margin:0; font-size:0.9rem; color:var(--fg-soft);">
+            <span data-i18n="en">AIQuantNav tracks <strong>700+ open-source quantitative trading, market data API, backtesting, and overfitting-validation repositories</strong> daily with automated GitHub commit health, star history, and commercial license checks.</span>
+            <span data-i18n="zh">AI 量化导航每日自动追踪 <strong>700+ 开源量化交易、行情接口、回测引擎与过拟合检验仓库</strong> 的最近提交活跃度、Star 趋势与商用开源协议，助你避开停更库与纸面回测陷阱。</span>
+          </p>
+          <div class="cta-links">
+            <a class="btn-pill btn-primary" href="https://aiquantnav.com/en">
+              <span data-i18n="en">Explore AIQuantNav Directory (EN) ↗</span>
+              <span data-i18n="zh">访问 AIQuantNav 英文站 ↗</span>
+            </a>
+            <a class="btn-pill" href="https://aiquantnav.com/">
+              <span data-i18n="en">中文站首页 (aiquantnav.com) ↗</span>
+              <span data-i18n="zh">访问 AI 量化导航中文站 ↗</span>
+            </a>
+            <a class="btn-pill" href="https://aiquantnav.com/en/guides/backtest-frameworks-compare">
+              <span data-i18n="en">NautilusTrader vs VectorBT vs Qlib</span>
+              <span data-i18n="zh">NautilusTrader / VectorBT / Qlib 对比</span>
+            </a>
+            <a class="btn-pill" href="https://aiquantnav.com/en/guides/paper-trading">
+              <span data-i18n="en">Offline SQLite Paper-Trading Ledger</span>
+              <span data-i18n="zh">离线 SQLite 模拟盘对账教程</span>
+            </a>
+            <a class="btn-pill" href="https://aiquantnav.com/tool/purgedcv">
+              <span data-i18n="en">purgedcv (Purged K-Fold &amp; DSR)</span>
+              <span data-i18n="zh">purgedcv 过拟合与 DSR 检验</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- COMPANION DEEP-DIVE GUIDES -->
+    <section style="margin-top:28px;">
+      <h2 style="font-size:1.22rem; margin-bottom:6px;">
+        <span data-i18n="en">Companion Quant Data Debugging Guides (With Runnable Python Scripts)</span>
+        <span data-i18n="zh">配套量化数据排障深度指南（附离线可运行 Python 审计脚本）</span>
+      </h2>
+      <div class="cards-grid">
+        <article class="guide-card">
+          <div>
+            <span class="hero-chip">Guide 01 · Corporate Actions</span>
+            <h3>
+              <span data-i18n="en">Forward-Adjusted (qfq) vs. Back-Adjusted (hfq) Price Traps</span>
+              <span data-i18n="zh">前复权（qfq）与后复权（hfq）的隐蔽回测陷阱</span>
+            </h3>
+            <p>
+              <span data-i18n="en">Why full-history dynamic dividend re-anchoring leaks future corporate actions into moving averages, creates negative prices, and corrupts 10%/20% limit-hit checks.</span>
+              <span data-i18n="zh">拆解全历史动态前复权如何向均线注入分红未来函数、产生负价格断崖，以及如何用不复权昨收精确复原真实涨跌停价。</span>
+            </p>
+          </div>
+          <div>
+            <a href="../articles/en/01-price-adjustment-factor-traps-qfq-vs-hfq.md" data-i18n="en">Read English Guide →</a>
+            <a href="../articles/zh/01-price-adjustment-factor-traps-qfq-vs-hfq.md" data-i18n="zh">阅读中文深度指南 →</a>
+          </div>
+        </article>
+        <article class="guide-card">
+          <div>
+            <span class="hero-chip">Guide 02 · Fundamental Factors</span>
+            <h3>
+              <span data-i18n="en">Point-in-Time (ann_date vs. end_date) Financial Statement Look-Ahead Bias</span>
+              <span data-i18n="zh">财报因子回测中的未来函数：end_date 错配与 PIT 双时间戳对齐</span>
+            </h3>
+            <p>
+              <span data-i18n="en">Eliminate 1–4 months of unreleased Q3/Annual earnings leakage and silent restatement overwrites using a production pandas.merge_asof PIT pipeline.</span>
+              <span data-i18n="zh">消除三季报与年报长达 1–4 个月的报告期错配与业绩修正静默覆盖，提供生产级 pandas.merge_asof 双时间戳去重模板。</span>
+            </p>
+          </div>
+          <div>
+            <a href="../articles/en/02-point-in-time-financial-statement-lookahead-bias.md" data-i18n="en">Read English Guide →</a>
+            <a href="../articles/zh/02-point-in-time-financial-statement-lookahead-bias.md" data-i18n="zh">阅读中文深度指南 →</a>
+          </div>
+        </article>
+        <article class="guide-card">
+          <div>
+            <span class="hero-chip">Guide 03 · Universe Construction</span>
+            <h3>
+              <span data-i18n="en">Quantifying Survivorship, Delisting &amp; Long-Suspension Bias</span>
+              <span data-i18n="zh">小微盘与多因子策略的幸存者偏差、退市整理期与停牌锁仓审计</span>
+            </h3>
+            <p>
+              <span data-i18n="en">Measure the 150–450 bps/yr phantom CAGR from querying active-only tickers, ignoring terminal delisting consolidation losses, and static index constituents.</span>
+              <span data-i18n="zh">量化只拉取在市股票（list_status='L'）、忽略退市整理期暴跌与静态指数成分股造成的 150–450 bps/年虚假超额。</span>
+            </p>
+          </div>
+          <div>
+            <a href="../articles/en/03-quantifying-survivorship-delisting-suspension-bias.md" data-i18n="en">Read English Guide →</a>
+            <a href="../articles/zh/03-quantifying-survivorship-delisting-suspension-bias.md" data-i18n="zh">阅读中文深度指南 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" aria-label="Frequently Asked Questions">
+      <h2 style="font-size:1.18rem; margin-bottom:12px;">
+        <span data-i18n="en">Frequently Asked Questions: Microstructure &amp; Backtest Haircuts</span>
+        <span data-i18n="zh">常见问题：微观交易结构与回测去偏公式说明</span>
+      </h2>
+      <details open>
+        <summary>
+          <span data-i18n="en">Why does the A-share ¥5 minimum commission hit small portfolios so disproportionately?</span>
+          <span data-i18n="zh">为什么 A股「不免五」5元最低佣金会彻底摧毁 10 万级小微盘高频轮动策略？</span>
+        </summary>
+        <p>
+          <span data-i18n="en">At a 1.5 bps (0.015%) broker rate, an individual order must be at least <strong>¥33,333.33</strong> (or ¥20,000 at 2.5 bps) to exceed the ¥5 minimum fee. A ¥100,000 account diversified across 30 stocks (~¥3,333/stock) adjusting 50% per rebalance places ¥1,667 orders—turning a quoted 1.5 bps fee into <strong>30.0 bps per side</strong> (a 20x jump!). Across 25x annual one-way turnover, that single rule burns 15.0%/year.</span>
+          <span data-i18n="zh">在万1.5（1.5 bps）佣金率下，单笔委托需满 <strong>33,333.33 元</strong>（万2.5 下需满 20,000 元）才能跨过 5 元起征线。10 万元本金分散持有 30 只小微盘（单只约 3,333 元）、每次调仓一半（约 1,667 元/笔）时，单边实际佣金率高达 <strong>30.0 bps（千分之三）</strong>，是名义费率的 20 倍！在年单边 25 倍换手下仅佣金一项即吞噬 15%/年。</span>
+        </p>
+      </details>
+      <details>
+        <summary>
+          <span data-i18n="en">How does discrete rebalance compounding differ from naively subtracting total drag from Paper CAGR?</span>
+          <span data-i18n="zh">本计算器的离散调仓复利扣减与简单「纸面年化减总成本」有何区别？</span>
+        </summary>
+        <p>
+          <span data-i18n="en">Transaction costs are paid out of live equity at every rebalance step rather than once at year-end. We compute per-rebalance gross growth <code>(1 + PaperCAGR)^(1/F)</code>, deduct per-step execution &amp; bias drag <code>d / F</code>, and compound over <code>F</code> annual rebalances. When all costs and biases equal zero, Realistic Net CAGR equals Paper CAGR identically.</span>
+          <span data-i18n="zh">真实交易摩擦在每次调仓时即从净值中扣除，损失的本金无法参与后续复利。引擎按每年 <code>F</code> 次调仓计算单步毛增长 <code>(1 + PaperCAGR)^(1/F)</code> 并扣除单步磨损 <code>d / F</code> 后复利年化；当所有成本与偏差设为 0 时，真实净年化严格恒等于纸面年化。</span>
+        </p>
+      </details>
+      <details>
+        <summary>
+          <span data-i18n="en">Does this calculator upload my strategy parameters anywhere?</span>
+          <span data-i18n="zh">我的策略参数与夏普数据会上传到服务器吗？</span>
+        </summary>
+        <p>
+          <span data-i18n="en">Never. Every calculation, SVG chart, and CSV/Markdown audit export runs 100% locally inside your browser via a standalone ES module with zero external scripts, zero analytics trackers, and zero network requests.</span>
+          <span data-i18n="zh">绝不上传。所有数学计算、SVG 双净值对比图与 CSV/Markdown 审计报告均通过纯本地 ES 模块在浏览器内离线生成，零外部脚本、零网络请求。</span>
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <span data-i18n="en"><strong>Engineering &amp; Risk Disclaimer:</strong> This calculator is an open-source quantitative software research and transaction-cost auditing utility maintained alongside <a href="https://aiquantnav.com/en">AIQuantNav (aiquantnav.com)</a>. Output figures are mathematical estimates based on user-supplied assumptions and do not constitute investment, brokerage, or tax advice. Past backtest performance never guarantees live returns.</span>
+        <span data-i18n="zh"><strong>工程研究与风险声明：</strong>本工具由 <a href="https://aiquantnav.com/">AI 量化导航 (aiquantnav.com)</a> 维护，仅用于量化回测软件工程排障与微观交易成本敏感性测算，不涉及具体证券推荐，亦不构成任何投资建议。过往回测业绩不代表未来实盘表现，入市需独立判断并自行承担风险。</span>
+      </div>
+      <div>
+        © 2026 <a href="https://aiquantnav.com/en">AIQuantNav</a> · <a href="./index.html">Tools Hub</a> · <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      STRATEGY_PRESETS,
+      VERDICT_CODES,
+      evaluateBacktestReality,
+      buildEquityCurveSvg,
+      exportAuditCsv,
+      exportAuditMarkdown,
+    } from "./assets/backtest-reality-engine.mjs";
+
+    let currentRegime = "CN_ASHARE";
+    let currentLang = "en";
+    let latestResult = null;
+
+    const htmlEl = document.documentElement;
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("lang") === "zh") {
+      currentLang = "zh";
+      htmlEl.setAttribute("data-lang", "zh");
+      htmlEl.setAttribute("lang", "zh-CN");
+    }
+
+    const byId = (id) => document.getElementById(id);
+
+    function setRegimeUI(regime) {
+      currentRegime = regime;
+      document.querySelectorAll(".regime-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.regime === regime);
+      });
+      ["CN_ASHARE", "US_EQUITY", "CRYPTO_PERP"].forEach((r) => {
+        const box = byId(`fields-${r}`);
+        if (box) box.hidden = r !== regime;
+      });
+      const sym = regime === "CN_ASHARE" ? "¥" : "$";
+      document.querySelectorAll(".cur-sym").forEach((el) => {
+        el.textContent = sym;
+      });
+    }
+
+    function loadPreset(presetKey) {
+      const preset = STRATEGY_PRESETS[presetKey];
+      if (!preset) return;
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.preset === presetKey);
+      });
+      const inp = preset.inputs;
+      setRegimeUI(inp.regime);
+
+      const commonFields = [
+        "paperCagrPct",
+        "annualVolatilityPct",
+        "paperMaxDrawdownPct",
+        "backtestYears",
+        "portfolioCapital",
+        "numPositions",
+        "annualOneWayTurnoverMultiple",
+        "avgTurnoverPerRebalance",
+        "rebalancesPerYear",
+        "riskFreeRatePct",
+        "survivorshipBiasBpsPerYear",
+        "lookAheadLeakageBpsPerYear",
+      ];
+      commonFields.forEach((f) => {
+        if (inp[f] !== undefined && byId(f)) byId(f).value = inp[f];
+      });
+
+      if (inp.regime === "CN_ASHARE") {
+        byId("minFiveExempt").checked = Boolean(inp.minFiveExempt);
+        byId("cnCommissionBps").value = inp.commissionBps;
+        byId("minCommissionRmb").value = inp.minCommissionRmb;
+        byId("stampDutyBps").value = inp.stampDutyBps;
+        byId("transferFeeBps").value = inp.transferFeeBps;
+        byId("cnHalfSpreadBps").value = inp.halfSpreadBps;
+        byId("boardLimitPct").value = String(inp.boardLimitPct);
+        byId("limitUpSignalPct").value = inp.limitUpSignalPct;
+        byId("limitDownSignalPct").value = inp.limitDownSignalPct;
+      } else if (inp.regime === "US_EQUITY") {
+        byId("commissionPerShareUsd").value = inp.commissionPerShareUsd;
+        byId("minOrderCommissionUsd").value = inp.minOrderCommissionUsd;
+        byId("avgSharePriceUsd").value = inp.avgSharePriceUsd;
+        byId("secFeeBps").value = inp.secFeeBps;
+        byId("usHalfSpreadBps").value = inp.halfSpreadBps;
+        byId("stockAdvUsd").value = inp.stockAdvUsd;
+        byId("impactCoeff").value = inp.impactCoeff;
+        byId("shortGrossExposureRatio").value = inp.shortGrossExposureRatio;
+        byId("shortBorrowFeeAnnualBps").value = inp.shortBorrowFeeAnnualBps;
+      } else if (inp.regime === "CRYPTO_PERP") {
+        byId("makerFeeBps").value = inp.makerFeeBps;
+        byId("takerFeeBps").value = inp.takerFeeBps;
+        byId("takerFillRatio").value = inp.takerFillRatio;
+        byId("fundingRatePer8hBps").value = inp.fundingRatePer8hBps;
+        byId("netLongBiasExposure").value = inp.netLongBiasExposure;
+        byId("cryptoHalfSpreadBps").value = inp.halfSpreadBps;
+        byId("volatilitySlippageBps").value = inp.volatilitySlippageBps;
+      }
+
+      recompute();
+    }
+
+    function readInputsFromDOM() {
+      const base = {
+        regime: currentRegime,
+        currencySymbol: currentRegime === "CN_ASHARE" ? "¥" : "$",
+        paperCagrPct: Number(byId("paperCagrPct").value),
+        annualVolatilityPct: Number(byId("annualVolatilityPct").value),
+        paperMaxDrawdownPct: Number(byId("paperMaxDrawdownPct").value),
+        backtestYears: Number(byId("backtestYears").value),
+        portfolioCapital: Number(byId("portfolioCapital").value),
+        numPositions: Number(byId("numPositions").value),
+        annualOneWayTurnoverMultiple: Number(byId("annualOneWayTurnoverMultiple").value),
+        avgTurnoverPerRebalance: Number(byId("avgTurnoverPerRebalance").value),
+        rebalancesPerYear: Number(byId("rebalancesPerYear").value),
+        riskFreeRatePct: Number(byId("riskFreeRatePct").value),
+        survivorshipBiasBpsPerYear: Number(byId("survivorshipBiasBpsPerYear").value),
+        lookAheadLeakageBpsPerYear: Number(byId("lookAheadLeakageBpsPerYear").value),
+      };
+
+      if (currentRegime === "CN_ASHARE") {
+        return {
+          ...base,
+          minFiveExempt: byId("minFiveExempt").checked,
+          commissionBps: Number(byId("cnCommissionBps").value),
+          minCommissionRmb: Number(byId("minCommissionRmb").value),
+          stampDutyBps: Number(byId("stampDutyBps").value),
+          transferFeeBps: Number(byId("transferFeeBps").value),
+          halfSpreadBps: Number(byId("cnHalfSpreadBps").value),
+          boardLimitPct: Number(byId("boardLimitPct").value),
+          limitUpSignalPct: Number(byId("limitUpSignalPct").value),
+          limitDownSignalPct: Number(byId("limitDownSignalPct").value),
+        };
+      }
+      if (currentRegime === "US_EQUITY") {
+        return {
+          ...base,
+          commissionBps: 0,
+          commissionPerShareUsd: Number(byId("commissionPerShareUsd").value),
+          minOrderCommissionUsd: Number(byId("minOrderCommissionUsd").value),
+          avgSharePriceUsd: Number(byId("avgSharePriceUsd").value),
+          secFeeBps: Number(byId("secFeeBps").value),
+          finraTafPerShareUsd: 0.000166,
+          halfSpreadBps: Number(byId("usHalfSpreadBps").value),
+          stockAdvUsd: Number(byId("stockAdvUsd").value),
+          impactCoeff: Number(byId("impactCoeff").value),
+          linearImpactCoeff: 0.05,
+          shortGrossExposureRatio: Number(byId("shortGrossExposureRatio").value),
+          shortBorrowFeeAnnualBps: Number(byId("shortBorrowFeeAnnualBps").value),
+        };
+      }
+      return {
+        ...base,
+        makerFeeBps: Number(byId("makerFeeBps").value),
+        takerFeeBps: Number(byId("takerFeeBps").value),
+        takerFillRatio: Number(byId("takerFillRatio").value),
+        fundingRatePer8hBps: Number(byId("fundingRatePer8hBps").value),
+        netLongBiasExposure: Number(byId("netLongBiasExposure").value),
+        halfSpreadBps: Number(byId("cryptoHalfSpreadBps").value),
+        volatilitySlippageBps: Number(byId("volatilitySlippageBps").value),
+      };
+    }
+
+    function formatMoney(sym, val) {
+      return `${sym}${Math.round(val).toLocaleString("en-US")}`;
+    }
+
+    function recompute() {
+      const result = evaluateBacktestReality(readInputsFromDOM());
+      latestResult = result;
+      const m = result.metrics;
+      const c = result.costBreakdown;
+      const sym = result.currencySymbol;
+      const isZh = currentLang === "zh";
+
+      // Verdict Banner
+      const banner = byId("verdict-banner");
+      banner.dataset.verdict = result.verdictCode;
+      byId("verdict-text").textContent = isZh ? result.verdictLabelZh : result.verdictLabelEn;
+      if (result.verdictCode === VERDICT_CODES.SURVIVES_LIVE) {
+        byId("verdict-sub").textContent = isZh
+          ? "扣费去偏后仍保持显著正夏普与超额留存，建议进入离线 SQLite 模拟盘逐笔对账。"
+          : "Positive risk-adjusted alpha survives realistic costs & bias haircuts; ready for paper-ledger forward testing.";
+      } else if (result.verdictCode === VERDICT_CODES.MARGINAL_REDUCE_TURNOVER) {
+        byId("verdict-sub").textContent = isZh
+          ? "大部分账面超额被换手摩擦或资金费率吞噬，需降低换手倍数、增大单笔委托金额或改用限价挂单。"
+          : "Thin post-cost edge; reduce turnover frequency, consolidate holdings, or shift toward passive limit execution.";
+      } else {
+        byId("verdict-sub").textContent = isZh
+          ? "交易磨损与数据偏差已完全击穿账面收益，实盘预期净亏损，切勿直接入金实盘！"
+          : "Transaction drag & survivorship/PIT haircuts exceed gross return; live deployment loses capital.";
+      }
+      byId("verdict-retention").textContent = isZh
+        ? `保留 ${m.alphaRetentionPct.toFixed(1)}% 账面年化`
+        : `${m.alphaRetentionPct.toFixed(1)}% CAGR Retained`;
+
+      // Order Sizing & Minimum Fee Trap Diagnostic
+      const diagBox = byId("order-diagnostic-alert");
+      const ms = result.microstructure;
+      if (result.regime === "CN_ASHARE") {
+        if (ms.minFeePenaltyBpsPerSide > 0.05) {
+          diagBox.hidden = false;
+          diagBox.innerHTML = isZh
+            ? `<strong>⚠️ 触发「不免五」最低佣金陷阱：</strong>当前单笔平均调仓金额仅 <code>¥${ms.orderNotional.toLocaleString("en-US")}</code>（免五临界金额为 <code>¥${ms.breakevenOrderNotional.toLocaleString("en-US")}</code>），导致单边实际佣金从名义 <code>${result.inputs.commissionBps} bps</code> 暴增至 <strong><code>${ms.effectiveCommissionBpsPerSide.toFixed(2)} bps</code></strong>，每年额外多扣 <strong>${c.minFeePenaltyAnnualBps.toFixed(0)} bps (${(c.minFeePenaltyAnnualBps / 100).toFixed(2)}%)</strong>！`
+            : `<strong>⚠️ ¥5 Minimum-Commission Trap Active:</strong> Average single-order size is <code>¥${ms.orderNotional.toLocaleString("en-US")}</code> (below the <code>¥${ms.breakevenOrderNotional.toLocaleString("en-US")}</code> breakeven threshold), inflating effective commission from <code>${result.inputs.commissionBps} bps</code> to <strong><code>${ms.effectiveCommissionBpsPerSide.toFixed(2)} bps/side</code></strong> (+<strong>${(c.minFeePenaltyAnnualBps / 100).toFixed(2)}%/yr</strong> penalty)!`;
+        } else {
+          diagBox.hidden = false;
+          diagBox.innerHTML = isZh
+            ? `<strong>✓ 单笔佣金健康：</strong>单笔调仓金额 <code>¥${ms.orderNotional.toLocaleString("en-US")}</code>，单边实际佣金率 <code>${ms.effectiveCommissionBpsPerSide.toFixed(2)} bps</code>，无额外最低5元惩罚损耗。`
+            : `<strong>✓ Order Sizing Clear of ¥5 Floor:</strong> Single-order notional is <code>¥${ms.orderNotional.toLocaleString("en-US")}</code> at effective <code>${ms.effectiveCommissionBpsPerSide.toFixed(2)} bps/side</code> (0 bps min-fee penalty).`;
+        }
+      } else if (result.regime === "US_EQUITY") {
+        diagBox.hidden = false;
+        diagBox.innerHTML = isZh
+          ? `<strong>美股微观结构诊断：</strong>单笔订单 <code>$${ms.orderNotional.toLocaleString("en-US")}</code>（约 ${ms.orderShares.toFixed(0)} 股，占标的 ADV 的 <code>${ms.orderPctOfAdv.toFixed(3)}%</code>），单边平方根市场冲击 <code>${ms.marketImpactBpsPerSide.toFixed(2)} bps</code>，实际单边佣金 <code>${ms.effectiveCommissionBpsPerSide.toFixed(2)} bps</code>。`
+          : `<strong>US Microstructure Diagnostic:</strong> Order size <code>$${ms.orderNotional.toLocaleString("en-US")}</code> (~${ms.orderShares.toFixed(0)} sh = <code>${ms.orderPctOfAdv.toFixed(3)}% of ADV</code>), adding <code>${ms.marketImpactBpsPerSide.toFixed(2)} bps/side</code> market impact and <code>${ms.effectiveCommissionBpsPerSide.toFixed(2)} bps/side</code> effective commission.`;
+      } else {
+        diagBox.hidden = false;
+        diagBox.innerHTML = isZh
+          ? `<strong>加密永续微观诊断：</strong>混合挂吃单费率 <code>${ms.effectiveCommissionBpsPerSide.toFixed(2)} bps/单边</code>；每年 <code>1,095</code> 次资金费率结算共产生 <strong><code>${c.microstructureAndCarryAnnualBps.toFixed(0)} bps (${(c.microstructureAndCarryAnnualBps / 100).toFixed(2)}%/年)</code></strong> 持仓成本。`
+          : `<strong>Crypto Perp Diagnostic:</strong> Blended Maker/Taker fee is <code>${ms.effectiveCommissionBpsPerSide.toFixed(2)} bps/side</code>; <code>1,095</code> annual 8h funding settlements impose <strong><code>${c.microstructureAndCarryAnnualBps.toFixed(0)} bps (${(c.microstructureAndCarryAnnualBps / 100).toFixed(2)}%/yr)</code></strong> carry drag.`;
+      }
+
+      // KPIs
+      const netCagrEl = byId("kpi-net-cagr");
+      netCagrEl.textContent = `${m.netCagrPct >= 0 ? "+" : ""}${m.netCagrPct.toFixed(2)}%`;
+      netCagrEl.className = `kpi-value ${m.netCagrPct <= 0 ? "val-bad" : result.verdictCode === "SURVIVES_LIVE" ? "val-good" : "val-warn"}`;
+      byId("kpi-paper-cagr").textContent = isZh
+        ? `纸面: ${m.paperCagrPct.toFixed(2)}% (扣减 ${m.cagrHaircutPct.toFixed(2)}%)`
+        : `Paper: ${m.paperCagrPct.toFixed(2)}% (-${m.cagrHaircutPct.toFixed(2)}%)`;
+
+      const netSharpeEl = byId("kpi-net-sharpe");
+      netSharpeEl.textContent = m.netSharpe.toFixed(2);
+      netSharpeEl.className = `kpi-value ${m.netSharpe < 0 ? "val-bad" : m.netSharpe >= 0.5 ? "val-good" : "val-warn"}`;
+      byId("kpi-paper-sharpe").textContent = isZh
+        ? `纸面夏普: ${m.paperSharpe.toFixed(2)}`
+        : `Paper Sharpe: ${m.paperSharpe.toFixed(2)}`;
+
+      byId("kpi-net-wealth").textContent = `${formatMoney(sym, m.reference100kNet)} (${m.netWealthMultiplier.toFixed(2)}x)`;
+      byId("kpi-paper-wealth").textContent = isZh
+        ? `纸面期末: ${formatMoney(sym, m.reference100kPaper)} (${m.paperWealthMultiplier.toFixed(2)}x)`
+        : `Paper: ${formatMoney(sym, m.reference100kPaper)} (${m.paperWealthMultiplier.toFixed(2)}x)`;
+
+      byId("kpi-adj-dd").textContent = `-${m.adjustedMaxDrawdownPct.toFixed(1)}%`;
+      byId("kpi-paper-dd").textContent = isZh
+        ? `纸面回撤: -${m.paperMaxDrawdownPct.toFixed(1)}%`
+        : `Paper DD: -${m.paperMaxDrawdownPct.toFixed(1)}%`;
+
+      byId("kpi-total-drag").textContent = `${c.totalAnnualDragPct.toFixed(2)}%/yr`;
+      byId("kpi-exec-only").textContent = isZh
+        ? `交易摩擦 ${(c.totalExecutionDragAnnualBps / 100).toFixed(2)}% + 偏差 ${(c.dataBiasHaircutAnnualBps / 100).toFixed(2)}%`
+        : `Exec ${(c.totalExecutionDragAnnualBps / 100).toFixed(2)}% + Bias ${(c.dataBiasHaircutAnnualBps / 100).toFixed(2)}%`;
+
+      byId("kpi-breakeven-bps").textContent = `${m.breakevenRoundTripBps.toFixed(1)} bps`;
+      byId("kpi-direct-rt-bps").textContent = isZh
+        ? `直接双边成本: ${m.directRoundTripCostBps.toFixed(1)} bps/轮`
+        : `Direct trade cost: ${m.directRoundTripCostBps.toFixed(1)} bps`;
+
+      // SVG Chart
+      byId("svg-chart-container").innerHTML = buildEquityCurveSvg(result, { lang: currentLang });
+
+      // Waterfall Breakdown Table
+      const rows = [
+        {
+          en: "Base Proportional Broker / Exchange Commission",
+          zh: "比例基础券商 / 交易所手续费",
+          bps: c.baseCommissionAnnualBps,
+        },
+        {
+          en: "Minimum-Order Fee Penalty (¥5 / $1 Min Ticket Trap)",
+          zh: "最低佣金附加惩罚（不免五 / 最低消费陷阱）",
+          bps: c.minFeePenaltyAnnualBps,
+        },
+        {
+          en: "Stamp Duty & Regulatory Fees (CSI / SEC / FINRA)",
+          zh: "印花税、过户费与监管规费",
+          bps: c.taxAndRegAnnualBps,
+        },
+        {
+          en: "Bid-Ask Spread & Market-Impact / Breakout Slippage",
+          zh: "盘口买卖价差与市场冲击滑点",
+          bps: c.spreadAndImpactAnnualBps,
+        },
+        {
+          en:
+            result.regime === "CN_ASHARE"
+              ? "Limit-Up Unbuyable / Limit-Down Unsellable Drag"
+              : result.regime === "US_EQUITY"
+              ? "Short-Borrow Stock Loan Fee Drag"
+              : "Perpetual 8-Hour Funding Rate Carry Drag",
+          zh:
+            result.regime === "CN_ASHARE"
+              ? "涨停买不进 / 跌停卖不出逆向选择损耗"
+              : result.regime === "US_EQUITY"
+              ? "多空策略融券利息损耗"
+              : "永续合约每8小时资金费率损耗",
+          bps: c.microstructureAndCarryAnnualBps,
+        },
+        {
+          en: "Survivorship & Delisting Bias Haircut",
+          zh: "退市与幸存者偏差扣减",
+          bps: c.survivorshipBiasAnnualBps,
+        },
+        {
+          en: "Look-Ahead / PIT / Dynamic-qfq Leakage Haircut",
+          zh: "财报滞后与动态复权未来函数扣减",
+          bps: c.lookAheadLeakageAnnualBps,
+        },
+      ];
+
+      const denom = Math.max(1, c.totalAnnualDragBps);
+      const tbodyHtml = rows
+        .map((r) => {
+          const share = c.totalAnnualDragBps > 0 ? (r.bps / denom) * 100 : 0;
+          return `<tr>
+            <td>${isZh ? r.zh : r.en}</td>
+            <td class="num">${r.bps.toFixed(1)}</td>
+            <td class="num">${(r.bps / 100).toFixed(2)}%</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, share).toFixed(1)}%"></div></div>
+                <span style="font-family:var(--mono);font-size:0.76rem;color:var(--muted);">${share.toFixed(0)}%</span>
+              </div>
+            </td>
+          </tr>`;
+        })
+        .join("");
+
+      const totalLabel = isZh ? "年化总磨损与偏差合计" : "Total Annualized Execution & Bias Drag";
+      byId("breakdown-tbody").innerHTML =
+        tbodyHtml +
+        `<tr class="total-row">
+          <td>${totalLabel}</td>
+          <td class="num">${c.totalAnnualDragBps.toFixed(1)} bps</td>
+          <td class="num">${c.totalAnnualDragPct.toFixed(2)}%</td>
+          <td style="font-family:var(--mono);font-size:0.8rem;">100%</td>
+        </tr>`;
+    }
+
+    // Event bindings
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => loadPreset(btn.dataset.preset));
+    });
+
+    document.querySelectorAll(".regime-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        setRegimeUI(btn.dataset.regime);
+        recompute();
+      });
+    });
+
+    byId("calc-form").addEventListener("input", () => {
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      recompute();
+    });
+    byId("calc-form").addEventListener("change", recompute);
+
+    byId("btn-lang-toggle").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      htmlEl.setAttribute("data-lang", currentLang);
+      htmlEl.setAttribute("lang", currentLang === "zh" ? "zh-CN" : "en");
+      recompute();
+    });
+
+    byId("btn-theme-toggle").addEventListener("click", () => {
+      const curr = htmlEl.getAttribute("data-theme");
+      const isDark =
+        curr === "dark" ||
+        (!curr && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      htmlEl.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function flashStatus(msg) {
+      const el = byId("export-status");
+      el.textContent = msg;
+      setTimeout(() => {
+        if (el.textContent === msg) el.textContent = "";
+      }, 3200);
+    }
+
+    byId("btn-export-csv").addEventListener("click", () => {
+      if (!latestResult) return;
+      triggerDownload(
+        `aiquantnav-backtest-audit-${latestResult.regime.toLowerCase()}.csv`,
+        exportAuditCsv(latestResult),
+        "text/csv;charset=utf-8"
+      );
+      flashStatus(currentLang === "zh" ? "✓ 已导出 CSV" : "✓ CSV downloaded");
+    });
+
+    byId("btn-export-md").addEventListener("click", () => {
+      if (!latestResult) return;
+      triggerDownload(
+        `aiquantnav-backtest-audit-${latestResult.regime.toLowerCase()}-${currentLang}.md`,
+        exportAuditMarkdown(latestResult, currentLang),
+        "text/markdown;charset=utf-8"
+      );
+      flashStatus(currentLang === "zh" ? "✓ 已下载 Markdown 报告" : "✓ Markdown report downloaded");
+    });
+
+    byId("btn-copy-md").addEventListener("click", async () => {
+      if (!latestResult) return;
+      const md = exportAuditMarkdown(latestResult, currentLang);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(md);
+        flashStatus(currentLang === "zh" ? "✓ 已复制 Markdown 到剪贴板" : "✓ Copied Markdown to clipboard");
+      }
+    });
+
+    // Boot default preset 1
+    loadPreset("cn_microcap_weekly");
+  </script>
+</body>
+</html>

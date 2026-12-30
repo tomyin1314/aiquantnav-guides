@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source Quant Backtest &amp; Data Audit Tools | AIQuantNav</title>
+  <meta name="description" content="Free offline quantitative trading tools and bilingual Python data-audit guides by AIQuantNav: test backtest slippage, PIT lag, and survivorship bias.">
+  <link rel="canonical" href="https://tomyin1314.github.io/aiquantnav-guides/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open-Source Quant Backtest &amp; Data Audit Tools | AIQuantNav">
+  <meta property="og:description" content="Free offline quantitative trading tools and bilingual Python data-audit guides by AIQuantNav: test backtest slippage, PIT lag, and survivorship bias.">
+  <meta property="og:url" content="https://tomyin1314.github.io/aiquantnav-guides/tools/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="./assets/aiquantnav-tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AIQuantNav Offline Quant Backtest & Data Auditing Suite",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (Web Browser, 100% Client-Side Offline)",
+        "url": "https://tomyin1314.github.io/aiquantnav-guides/tools/",
+        "description": "Free client-side quantitative backtest execution-drag calculator and bilingual Python data-engineering audit guides covering A-shares, US equities, and Crypto perpetuals.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AIQuantNav",
+          "url": "https://aiquantnav.com"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AIQuantNav Directory",
+            "item": "https://aiquantnav.com/en"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AIQuantNav Guides Repo",
+            "item": "https://tomyin1314.github.io/aiquantnav-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Quant Audit Tools Hub",
+            "item": "https://tomyin1314.github.io/aiquantnav-guides/tools/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What tools are included in the AIQuantNav Guides Tools Hub?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The hub provides an interactive client-side Quant Backtest Reality-Check & Execution-Drag Calculator for China A-shares, US equities, and Crypto perpetuals, paired with bilingual (English and Chinese) Python data-debugging guides covering adjustment factors (qfq vs hfq), Point-in-Time financial statement alignment, and survivorship bias."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does AIQuantNav complement these backtest auditing tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AIQuantNav (aiquantnav.com) tracks 700+ open-source quantitative trading, backtesting, market data API, portfolio optimization, and financial LLM agent repositories daily for GitHub commit freshness, star velocity, and license safety."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="https://aiquantnav.com/en">
+        <span class="brand-badge" aria-hidden="true">AQ</span>
+        <span data-i18n="en">AIQuantNav · Tools &amp; Data Audit Hub</span>
+        <span data-i18n="zh">AI 量化导航 · 开源回测审计工具与排障中心</span>
+      </a>
+      <div class="nav-controls">
+        <a class="nav-link" href="../">
+          <span data-i18n="en">Guides Index</span>
+          <span data-i18n="zh">指南仓库首页</span>
+        </a>
+        <a class="nav-link" href="./quant-backtest-slippage-survivorship-calculator.html">
+          <span data-i18n="en">Reality-Check Calculator</span>
+          <span data-i18n="zh">回测成本去偏计算器</span>
+        </a>
+        <button type="button" class="btn-pill" id="hub-lang-toggle" aria-label="Switch language EN / 中文">
+          <span data-i18n="en">中文界面</span>
+          <span data-i18n="zh">English UI</span>
+        </button>
+        <button type="button" class="btn-pill" id="hub-theme-toggle" aria-label="Toggle dark/light theme">
+          <span aria-hidden="true">◐</span>
+          <span data-i18n="en">Theme</span>
+          <span data-i18n="zh">主题</span>
+        </button>
+        <a class="btn-pill btn-primary" href="https://aiquantnav.com/">
+          <span data-i18n="en">AIQuantNav Main Site ↗</span>
+          <span data-i18n="zh">进入 AI 量化导航主站 ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://aiquantnav.com/en">AIQuantNav</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">aiquantnav-guides</a>
+      <span aria-hidden="true">/</span>
+      <span>
+        <span data-i18n="en">Quant Audit Tools Hub</span>
+        <span data-i18n="zh">量化回测审计工具集</span>
+      </span>
+    </nav>
+
+    <section class="hero-box">
+      <span class="hero-chip">
+        <span data-i18n="en">BILINGUAL (EN / 中文) · ZERO-UPLOAD BROWSER UTILITIES &amp; PYTHON GUIDES</span>
+        <span data-i18n="zh">中英双语即时切换 · 零上传纯本地量化工具与 Python 数据排障指南</span>
+      </span>
+      <h1>
+        <span data-i18n="en">AIQuantNav Quant Backtest Reality-Check &amp; Data Debugging Hub</span>
+        <span data-i18n="zh">AI 量化导航：回测真实性审计工具与历史数据排障指南中心</span>
+      </h1>
+      <p class="hero-sub">
+        <span data-i18n="en">Before trusting a 2.5 Sharpe backtest or wiring an LLM agent to a brokerage API, audit the two biggest killers of live systematic strategies: <strong>unmodeled market-microstructure execution drag</strong> and <strong>silent historical data leakage</strong>.</span>
+        <span data-i18n="zh">在相信任何高夏普回测曲线或接入实盘交易终端之前，请先用离线确定性工具审计量化策略实盘归零的两大元凶：<strong>微观交易摩擦（最低5元佣金/印花税/涨跌停/资金费率）</strong>与<strong>历史数据隐性未来函数</strong>。</span>
+      </p>
+      <div class="cta-links" style="margin-top:16px;">
+        <a class="btn-pill btn-primary" href="./quant-backtest-slippage-survivorship-calculator.html">
+          <span data-i18n="en">Launch Backtest Reality-Check Calculator →</span>
+          <span data-i18n="zh">立即打开回测真实成本与偏差计算器 →</span>
+        </a>
+        <a class="btn-pill" href="https://aiquantnav.com/en/guides/how-to-choose">
+          <span data-i18n="en">Workflow: Data → Backtest → Paper → Agent ↗</span>
+          <span data-i18n="zh">选型总纲：先数据、再回测、再模拟盘 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.2rem; margin:24px 0 8px;">
+        <span data-i18n="en">1. Interactive Microstructure &amp; Cost Auditing Tool</span>
+        <span data-i18n="zh">1. 交互式微观结构与回测去偏审计工具</span>
+      </h2>
+      <div class="panel-card">
+        <span class="hero-chip">Featured Tool · EN / 中文 Toggle</span>
+        <h3 style="margin:4px 0 8px; font-size:1.18rem;">
+          <a href="./quant-backtest-slippage-survivorship-calculator.html">
+            <span data-i18n="en">Quant Backtest Reality-Check &amp; Execution-Drag Calculator (A-Shares / US Equities / Crypto Perps)</span>
+            <span data-i18n="zh">量化回测真实性检验与交易磨损计算器（A股 / 美股 / 加密永续合约）</span>
+          </a>
+        </h3>
+        <p style="margin:0 0 12px; color:var(--fg-soft); font-size:0.92rem;">
+          <span data-i18n="en">Includes 4 one-click strategy presets, exact China A-share ¥5 minimum-commission escalation math, limit-up unbuyable / limit-down unsellable adverse selection, US small-cap square-root ADV market impact, Crypto 8-hour perpetual funding annualization, inline SVG equity curves, and 1-click CSV/Markdown audit export.</span>
+          <span data-i18n="zh">内置 4 个典型策略一键预设，精准建模 A股「免五 vs 不免五」单笔佣金倍增陷阱、涨停买不进/跌停卖不出损耗、美股小盘股 ADV 平方根冲击与融券费率、加密永续每 8 小时资金费率复利磨损，支持本地生成 SVG 双净值曲线并一键导出 CSV / Markdown 审计报告。</span>
+        </p>
+        <div class="cta-links">
+          <a class="btn-pill btn-primary" href="./quant-backtest-slippage-survivorship-calculator.html">
+            <span data-i18n="en">Open Calculator (English)</span>
+            <span data-i18n="zh">打开计算器</span>
+          </a>
+          <a class="btn-pill" href="./quant-backtest-slippage-survivorship-calculator.html?lang=zh">
+            <span data-i18n="en">Open Directly in 中文 Mode</span>
+            <span data-i18n="zh">直接以中文界面打开</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.2rem; margin:28px 0 8px;">
+        <span data-i18n="en">2. Bilingual Deep-Dive Quant Data Debugging Guides (EN + 中文)</span>
+        <span data-i18n="zh">2. 中英双语量化数据工程深度排障指南（附离线 Python 诊断代码）</span>
+      </h2>
+      <div class="cards-grid">
+        <article class="guide-card">
+          <div>
+            <span class="hero-chip">Pair 01 · Price Adjustment</span>
+            <h3>
+              <span data-i18n="en">Forward-Adjusted (qfq) vs. Back-Adjusted (hfq) Price Traps</span>
+              <span data-i18n="zh">前复权（qfq）与后复权（hfq）的隐蔽回测陷阱</span>
+            </h3>
+            <p>
+              <span data-i18n="en">Dynamic dividend re-anchoring look-ahead, negative forward prices on high-yield history, cumulative <code>adj_factor</code> formulas, and unadjusted tick-rounded limit-up/down checks.</span>
+              <span data-i18n="zh">详解动态除权锚点漂移导致的均线未来函数、高分红老股负价格断崖、<code>adj_factor</code> 累计复权因子推导及不复权昨收四舍五入涨跌停核验。</span>
+            </p>
+          </div>
+          <div class="cta-links">
+            <a class="btn-pill" href="../articles/en/01-price-adjustment-factor-traps-qfq-vs-hfq.md">English (.md)</a>
+            <a class="btn-pill" href="../articles/zh/01-price-adjustment-factor-traps-qfq-vs-hfq.md">中文版 (.md)</a>
+          </div>
+        </article>
+
+        <article class="guide-card">
+          <div>
+            <span class="hero-chip">Pair 02 · Point-in-Time Fundamentals</span>
+            <h3>
+              <span data-i18n="en">Point-in-Time (ann_date vs. end_date) Financial Statement Traps</span>
+              <span data-i18n="zh">财报因子未来函数重灾区：end_date 错配与 PIT 双时间戳对齐</span>
+            </h3>
+            <p>
+              <span data-i18n="en">How indexing Q3/Annual statements on <code>end_date</code> leaks 1–4 months of future earnings alpha, how restatements overwrite original filings, and a clean <code>merge_asof</code> PIT template.</span>
+              <span data-i18n="zh">剖析按报告期对齐导致 10月/1月调仓偷看未披露财报、会计差错更正静默覆盖原始值，以及生产级 <code>pandas.merge_asof</code> 双时间戳实战代码。</span>
+            </p>
+          </div>
+          <div class="cta-links">
+            <a class="btn-pill" href="../articles/en/02-point-in-time-financial-statement-lookahead-bias.md">English (.md)</a>
+            <a class="btn-pill" href="../articles/zh/02-point-in-time-financial-statement-lookahead-bias.md">中文版 (.md)</a>
+          </div>
+        </article>
+
+        <article class="guide-card">
+          <div>
+            <span class="hero-chip">Pair 03 · Survivorship &amp; Halts</span>
+            <h3>
+              <span data-i18n="en">Quantifying Survivorship, Delisting &amp; Long-Suspension Bias</span>
+              <span data-i18n="zh">小微盘与多因子策略的幸存者偏差、退市整理期与停牌锁仓审计</span>
+            </h3>
+            <p>
+              <span data-i18n="en">Auditing the 150–450 bps/yr phantom CAGR from active-only ticker filters, terminal delisting consolidation drawdowns, ST 5% limits, and static index constituent tables.</span>
+              <span data-i18n="zh">实测仅拉取在市股票（<code>list_status='L'</code>）、漏算退市整理期 -60%~-90% 尾部亏损、ST 5% 跌停封死与静态指数成分股带来的年化虚增。</span>
+            </p>
+          </div>
+          <div class="cta-links">
+            <a class="btn-pill" href="../articles/en/03-quantifying-survivorship-delisting-suspension-bias.md">English (.md)</a>
+            <a class="btn-pill" href="../articles/zh/03-quantifying-survivorship-delisting-suspension-bias.md">中文版 (.md)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-flywheel">
+      <h2>
+        <span data-i18n="en">Discover 700+ Daily-Tracked Open-Source Quant Tools on AIQuantNav</span>
+        <span data-i18n="zh">在 AI 量化导航（aiquantnav.com）检索 700+ 每日更新维护状态的量化开源项目</span>
+      </h2>
+      <p style="margin:0; font-size:0.9rem; color:var(--fg-soft);">
+        <span data-i18n="en">Complementing these static engineering tools, <strong>AIQuantNav</strong> tracks daily GitHub star velocity, last-commit freshness, archived status, and commercial license compatibility across market data APIs (AKShare, Tushare, OpenBB, EODHD), backtesters (NautilusTrader, VectorBT, Qlib, vn.py), and financial LLM agents.</span>
+        <span data-i18n="zh">与本工具集配套，<strong>AI 量化导航主站</strong>每日自动同步 GitHub Star 趋势、最近提交时间、归档停更预警与开源许可证检查，覆盖行情数据（AKShare / Tushare / OpenBB / EODHD）、回测框架（NautilusTrader / VectorBT / Qlib / vn.py）及金融多智能体项目。</span>
+      </p>
+      <div class="cta-links">
+        <a class="btn-pill btn-primary" href="https://aiquantnav.com/en">AIQuantNav English Directory ↗</a>
+        <a class="btn-pill" href="https://aiquantnav.com/">AI 量化导航中文主站 ↗</a>
+        <a class="btn-pill" href="https://aiquantnav.com/en/guides/akshare-tx-volume-replay">AKShare TX Volume Replay Audit ↗</a>
+        <a class="btn-pill" href="https://aiquantnav.com/en/guides/data-sources-compare">Market Data APIs Compared ↗</a>
+      </div>
+    </section>
+
+    <section class="faq-section" aria-label="Hub FAQ">
+      <h2 style="font-size:1.15rem; margin-bottom:10px;">
+        <span data-i18n="en">FAQ</span>
+        <span data-i18n="zh">常见问题</span>
+      </h2>
+      <details>
+        <summary>
+          <span data-i18n="en">Do these tools require an API key, signup, or internet connection once loaded?</span>
+          <span data-i18n="zh">这些工具需要注册登录、API 密钥或联网运行吗？</span>
+        </summary>
+        <p>
+          <span data-i18n="en">No. All calculators and diagnostic scripts are 100% free, zero-login, and execute offline with zero external CDN dependencies.</span>
+          <span data-i18n="zh">不需要。所有计算器与配套 Python 排障脚本均 100% 免费、免登录，无任何外部 CDN 依赖，可完全离线运行。</span>
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <span data-i18n="en"><strong>Disclaimer:</strong> All calculators, code snippets, and documentation on AIQuantNav Guides are strictly for quantitative software engineering and educational research, and do not constitute financial or investment advice.</span>
+        <span data-i18n="zh"><strong>免责声明：</strong>本站所有计算工具、代码示例与排障文档仅供量化软件工程与数据研究参考，不涉及具体股票推荐，不构成任何投资建议。</span>
+      </div>
+      <div>
+        © 2026 <a href="https://aiquantnav.com/en">AIQuantNav</a> · <a href="../">Guides Home</a> · <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("lang") === "zh") {
+        htmlEl.setAttribute("data-lang", "zh");
+        htmlEl.setAttribute("lang", "zh-CN");
+      }
+      document.getElementById("hub-lang-toggle").addEventListener("click", function () {
+        const next = htmlEl.getAttribute("data-lang") === "zh" ? "en" : "zh";
+        htmlEl.setAttribute("data-lang", next);
+        htmlEl.setAttribute("lang", next === "zh" ? "zh-CN" : "en");
+      });
+      document.getElementById("hub-theme-toggle").addEventListener("click", function () {
+        const curr = htmlEl.getAttribute("data-theme");
+        const isDark =
+          curr === "dark" ||
+          (!curr && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        htmlEl.setAttribute("data-theme", isDark ? "light" : "dark");
+      });
+    })();
+  </script>
+</body>
+</html>

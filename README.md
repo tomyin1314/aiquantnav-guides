@@ -95,3 +95,12 @@ python scripts/market_data_benchmark.py --out-dir data/local-run
 ## License
 
 Documentation and comparison tables in this repository are released under the [MIT License](LICENSE).
+
+---
+
+## Interactive Quant Backtest Reality-Check Calculator & Data Debugging Guides
+
+- **Interactive Tool (EN / 中文 Instant Toggle)**: [Quant Backtest Reality-Check & Execution-Drag Calculator (A-Shares / US Equities / Crypto Perps)](https://tomyin1314.github.io/aiquantnav-guides/tools/quant-backtest-slippage-survivorship-calculator.html) · [Tools Hub](https://tomyin1314.github.io/aiquantnav-guides/tools/)
+- **Guide 01 (Corporate Actions)**: [Forward-Adjusted (qfq) vs. Back-Adjusted (hfq) Price Traps (EN)](articles/en/01-price-adjustment-factor-traps-qfq-vs-hfq.md) · [前复权与后复权的隐蔽回测陷阱（中文）](articles/zh/01-price-adjustment-factor-traps-qfq-vs-hfq.md)
+- **Guide 02 (Fundamental PIT)**: [Point-in-Time (nn_date vs. end_date) Financial Statement Traps (EN)](articles/en/02-point-in-time-financial-statement-lookahead-bias.md) · [财报因子回测中的未来函数与 PIT 双时间戳对齐（中文）](articles/zh/02-point-in-time-financial-statement-lookahead-bias.md)
+- **Guide 03 (Survivorship & Halts)**: [Quantifying Survivorship, Delisting & Long-Suspension Bias (EN)](articles/en/03-quantifying-survivorship-delisting-suspension-bias.md) · [小微盘与多因子策略的幸存者偏差量化审计（中文）](articles/zh/03-quantifying-survivorship-delisting-suspension-bias.md)
